@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const docs = (await getCollection('shenzhen')).sort((a, b) => a.id.localeCompare(b.id));
+const topLevel = docs.filter((d) => !d.id.includes('/'));
+const subDocs = docs.filter((d) => d.id.includes('/'));
+
+const byGroup = new Map<string, typeof subDocs>();
+for (const doc of subDocs) {
+  const group = doc.id.split('/')[0];
+  const list = byGroup.get(group) ?? [];
+  list.push(doc);
+  byGroup.set(group, list);
+}
+const groups = Array.from(byGroup.entries());
+---
+
+<BaseLayout title="深圳 - Felix" description="Felix 的深圳城市生活指南：手冲咖啡、日常食记与城市散步。">
+  <section class="salon-diptych" aria-label="深圳城市指南导言">
+    <div class="page-intro">
+      <span class="salon-kicker">SECTION III &middot; CITY FIELD NOTES</span>
+      <h1 class="page-title">深圳生活指南</h1>
+      <p class="page-desc">
+        在高密度都市的缝隙里，记录值得反复光顾的手冲咖啡馆、社区小店与周末散步路线。
+      </p>
+    </div>
+    <div class="matted-photo">
+      <img
+        src="/images/salon/shenzhen-coffee.jpg"
+        alt="午后阳光洒落的深圳手冲咖啡馆吧台"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="salon-chapter" aria-label="主题索引">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">I.</span>
+      <h2 class="salon-chapter-title">总览索引</h2>
+      <span class="salon-chapter-meta">{topLevel.length} GUIDES</span>
+    </div>
+    <div class="salon-chapter-body">
+      <ul class="essay-list">
+        {topLevel.map((doc) => (
+          <li>
+            <a href={`/shenzhen/${doc.id}/`} class="essay-row">
+              <span class="essay-title">{doc.data.title}</span>
+              <span class="essay-badge">/shenzhen/{doc.id}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {groups.map(([group, list], idx) => (
+    <section class="salon-chapter" aria-label={group}>
+      <div class="salon-chapter-aside">
+        <span class="salon-roman">{String(idx + 2).padStart(2, '0')}</span>
+        <h2 class="salon-chapter-title">{group.toUpperCase()}</h2>
+        <span class="salon-chapter-meta">{list.length} ENTRIES</span>
+      </div>
+      <div class="salon-chapter-body">
+        <ul class="essay-list">
+          {list.map((doc) => (
+            <li>
+              <a href={`/shenzhen/${doc.id}/`} class="essay-row">
+                <span class="essay-title">{doc.data.title}</span>
+                <span class="essay-badge">{group}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

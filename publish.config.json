@@ -1,0 +1,24 @@
+{
+  "vaultDir": "/Users/felix/Documents/obsidian/digital-garden",
+  "assetSearchDirs": ["images", "附件", "Extras"],
+  "collections": [
+    {
+      "id": "wechat",
+      "label": "微信文章",
+      "source": "🫧  Wechat",
+      "routeBase": "/wechat"
+    },
+    {
+      "id": "blog",
+      "label": "文章",
+      "source": "📒 Blog",
+      "routeBase": "/blog"
+    },
+    {
+      "id": "shenzhen",
+      "label": "深圳",
+      "source": "🌆 Shenzhen",
+      "routeBase": "/shenzhen"
+    }
+  ]
+}

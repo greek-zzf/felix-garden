@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('wechat');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateStr = post.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={`${post.data.title} - Felix`} description={post.data.description}>
+  <article class="article-wrap">
+    <a href="/wechat/" class="article-back">&larr; 返回微信文章</a>
+
+    <header class="article-header">
+      <span class="salon-kicker">WECHAT ESSAY</span>
+      <h1 class="article-title">{post.data.title}</h1>
+      <p class="article-meta">
+        <time datetime={dateStr}>{dateStr}</time>
+        {post.data.tags.map((tag) => (
+          <span class="article-tag">#{tag}</span>
+        ))}
+      </p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <a href="/wechat/" class="inline-arrow-link">&larr; 浏览全部微信文章</a>
+      <a href="/" class="inline-arrow-link">回到首页 &rarr;</a>
+    </footer>
+  </article>
+</BaseLayout>

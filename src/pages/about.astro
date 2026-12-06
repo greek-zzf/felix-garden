@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="关于 - Felix" description="关于 Felix：前五年 Java 后端工程师，现居深圳的全职独立开发者、AI 工作流实践者与写作者。">
+  <section class="page-intro">
+    <span class="salon-kicker">SECTION IV &middot; ABOUT &amp; COLOPHON</span>
+    <h1 class="page-title">关于我与这座花园</h1>
+    <p class="page-desc">
+      写过五年 Java 后端，如今在深圳全职做独立开发、折腾 AI 工作流，并把真实踩过的坑和城市里的好去处留在这里。
+    </p>
+  </section>
+
+  <section class="salon-chapter">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">I.</span>
+      <h2 class="salon-chapter-title">我是谁</h2>
+      <span class="salon-chapter-meta">FELIX &middot; SHENZHEN</span>
+    </div>
+    <div class="salon-chapter-body prose">
+      <p>
+        你好，我是 Felix，在深圳生活了五六年。
+      </p>
+      <p>
+        2020 年入行做 Java 后端，上了五年班，后期在公司负责过 AI 相关的服务与内部分享。上一家公司的 AI 业务线被裁后，我拿着赔偿给自己放了几个月的假——游泳、打游戏、去了趟马来西亚，然后决定用一年的时间不上班，全职尝试独立开发和 AI 出海。
+      </p>
+      <p>
+        我不想在这里写什么「年入百万」的爽文。全职半年的时候，所有产品加起来只赚了一千块人民币；后来手里挂着四个项目，两个能带来每月两百美金左右的收入，另外两个踩过坑、也学会了及时止损。但正是这些笨拙的试错，让我第一次真正站在用户面前，学会把奥卡姆剃刀用在代码和生活里。
+      </p>
+      <p>
+        性格上，我对「必须」「应该」这类词天然过敏。以前总攥着一条叫「必须成功」的鞭子抽自己，读完《为什么伟大不能被计划》和《我可能错了》之后，慢慢放下了目标叙事——现在更相信<strong>坚持是能力，放弃是智慧</strong>，也愿意把时间花在享受创造本身的过程里。
+      </p>
+      <p>
+        工作之外，我是重度 Obsidian 与卡片笔记使用者，喜欢设计、穿搭和一切干净克制的东西（比如优衣库的 LifeWear 杂志）；讨厌制造焦虑的标题党，也讨厌千篇一律的模板味。2023 年秋天从一次去深圳湾海边的散步开始，我养成了用脚步认识城市的习惯——去书店、逛美术馆、一家家探手冲咖啡馆和社区小店，把觉得舒服的地方都收进了 <a href="/shenzhen/">深圳指南</a>。
+      </p>
+      <p>
+        常听播客《无人知晓》，反复刷《武林外传》和《灌篮高手》。很喜欢孟岩说过的一句话，也送给路过这里的你：
+      </p>
+      <blockquote>
+        <p>愿阳光打在你的脸上，愿你拥有无限的热情、勇气和平静，让万物穿过自己。</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="salon-chapter">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">II.</span>
+      <h2 class="salon-chapter-title">花园工艺</h2>
+      <span class="salon-chapter-meta">OBSIDIAN + ASTRO</span>
+    </div>
+    <div class="salon-chapter-body prose">
+      <p>
+        我相信「AI 越强，你越透明」——没有长期沉淀的个人素材库与真实视角，再聪明的模型也只能给出正确的废话。所以从 2023 年起，我一直在用 Obsidian 经营自己的数字花园，把思考、项目复盘和零散的 Agent Skill 都收归本地。
+      </p>
+      <p>
+        <code>felix.garden</code> 基于 Astro 构建，内容通过白名单脚本从本地 Obsidian Vault 自动同步并部署于 GitHub Pages。站内保留了 <code>[[双链]]</code> 转换逻辑：指向已公开文章的链接会自动互连，未公开的私人笔记则自然降级为纯文本。
+      </p>
+    </div>
+  </section>
+
+  <section class="salon-chapter">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">III.</span>
+      <h2 class="salon-chapter-title">找到我</h2>
+      <span class="salon-chapter-meta">ELSEWHERE</span>
+    </div>
+    <div class="salon-chapter-body">
+      <ul class="essay-list">
+        <li>
+          <a href="/wechat/" class="essay-row">
+            <span class="essay-title">微信公众号文章归档</span>
+            <span class="essay-badge">/wechat/ &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/blog/" class="essay-row">
+            <span class="essay-title">技术笔记与个人觉察</span>
+            <span class="essay-badge">/blog/ &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/shenzhen/" class="essay-row">
+            <span class="essay-title">深圳咖啡、食记与城市散步</span>
+            <span class="essay-badge">/shenzhen/ &rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

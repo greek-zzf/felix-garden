@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { WORKS } from '../data/works';
+
+const sortByDateDesc = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
+  b.data.date.getTime() - a.data.date.getTime();
+
+const wechatPosts = (await getCollection('wechat')).sort(sortByDateDesc);
+const blogPosts = (await getCollection('blog')).sort(sortByDateDesc);
+const shenzhenDocs = (await getCollection('shenzhen'))
+  .filter((d) => !d.id.includes('/'))
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+const totalEssays = wechatPosts.length + blogPosts.length;
+
+const recentWriting = [
+  ...wechatPosts.slice(0, 6).map((p) => ({
+    title: p.data.title,
+    date: p.data.date,
+    href: `/wechat/${p.id}/`,
+    section: '微信文章',
+  })),
+  ...blogPosts.slice(0, 4).map((p) => ({
+    title: p.data.title,
+    date: p.data.date,
+    href: `/blog/${p.id}/`,
+    section: '文章',
+  })),
+]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 8);
+
+const formatMonthYear = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="Felix — 个人网站与数字花园">
+  <!-- HERO: Optical-Serif Personal Salon Opening + Arch-Framed Editorial Portrait -->
+  <section class="salon-hero" aria-label="私人客厅开场">
+    <div class="salon-hero-copy">
+      <span class="salon-kicker">PERSONAL SALON &middot; EST. 2021</span>
+      <h1 class="salon-hero-title">
+        A quiet place for<br />
+        <em>making</em> &amp; thinking<em>.</em>
+      </h1>
+      <p class="salon-hero-lead">
+        你好，我是 Felix。写过五年 Java 后端，现居深圳全职做独立开发与 AI 工具。这里是我安放作品、长期写作与城市生活的私人书房——没有喧哗的弹窗，只留给真正愿意停下来阅读和交流的人。
+      </p>
+      <div class="salon-hero-actions">
+        <a href="#works" class="salon-btn">
+          <span>浏览作品与写作</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <span class="salon-stats">
+          {WORKS.length} live products &middot; {totalEssays} essays
+        </span>
+      </div>
+    </div>
+
+    <figure class="arch-figure">
+      <div class="arch-mat">
+        <div class="arch-inner">
+          <img
+            src="/images/salon/desk-study.jpg"
+            alt="晨光下的浅橡木书桌、亚麻精装笔记本与手冲咖啡"
+            loading="eager"
+          />
+        </div>
+      </div>
+      <figcaption class="arch-caption">DESK STUDY &middot; SHENZHEN MORNING</figcaption>
+    </figure>
+  </section>
+
+  <!-- CHAPTER I: Curated Works with Interactive Bookplate -->
+  <section id="works" class="salon-chapter" aria-label="造物与产品">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">I.</span>
+      <h2 class="salon-chapter-title">造物与产品</h2>
+      <span class="salon-chapter-meta">{WORKS.length} LIVE PRODUCTS</span>
+      <a href="/works/" class="salon-chapter-link">全部作品目录 &rarr;</a>
+    </div>
+
+    <div class="salon-chapter-body">
+      <div class="works-list" role="list">
+        {WORKS.map((work, index) => (
+          <button
+            type="button"
+            class="work-trigger"
+            data-work-index={index}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            <span class="work-trigger-name">{work.name}</span>
+            <span class="work-trigger-tag">{work.domain}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="bookplate" aria-live="polite">
+        <div class="bookplate-top">
+          <span id="bookplate-head">01 &middot; {WORKS[0].name}</span>
+          <span id="bookplate-cat">{WORKS[0].category}</span>
+        </div>
+        <p id="bookplate-body" class="bookplate-body">{WORKS[0].note}</p>
+        <div class="bookplate-actions">
+          <a
+            id="bookplate-link"
+            href={WORKS[0].url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-arrow-link"
+          >
+            访问 {WORKS[0].domain} &nearr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER II: Recent Curated Essays -->
+  <section id="essays" class="salon-chapter" aria-label="代表写作">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">II.</span>
+      <h2 class="salon-chapter-title">近期写作</h2>
+      <a href="/wechat/" class="salon-chapter-link">微信文章 ({wechatPosts.length}) &rarr;</a>
+      <a href="/blog/" class="salon-chapter-link">全部文章 ({blogPosts.length}) &rarr;</a>
+    </div>
+
+    <div class="salon-chapter-body">
+      <ul class="essay-list">
+        {recentWriting.map((post) => (
+          <li>
+            <a href={post.href} class="essay-row">
+              <span class="essay-title">{post.title}</span>
+              <span class="essay-meta-right">
+                <span class="essay-badge">{post.section}</span>
+                <time class="essay-date" datetime={post.date.toISOString().slice(0, 10)}>
+                  {formatMonthYear(post.date)}
+                </time>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CHAPTER III: Living in Shenzhen -->
+  <section id="living" class="salon-chapter" aria-label="深圳与生活">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">III.</span>
+      <h2 class="salon-chapter-title">深圳切片</h2>
+      <span class="salon-chapter-meta">COFFEE &middot; FOOD &middot; WALK</span>
+    </div>
+
+    <div class="salon-chapter-body">
+      <div class="salon-diptych">
+        <div class="matted-photo">
+          <img
+            src="/images/salon/shenzhen-coffee.jpg"
+            alt="午后阳光洒落的深圳手冲咖啡馆吧台"
+            loading="lazy"
+          />
+        </div>
+        <div class="diptych-copy">
+          <span class="salon-kicker">/SHENZHEN GUIDE</span>
+          <h3>深圳手冲咖啡、小店与散步地图</h3>
+          <p>
+            记录工作间隙里真正愿意反复光顾的咖啡馆、社区餐馆、日常 Tips 与周末海边路线。
+          </p>
+          <a href="/shenzhen/" class="inline-arrow-link">OPEN /SHENZHEN &rarr;</a>
+        </div>
+      </div>
+
+      {shenzhenDocs.length > 0 && (
+        <ul class="essay-list">
+          {shenzhenDocs.map((doc) => (
+            <li>
+              <a href={`/shenzhen/${doc.id}/`} class="essay-row">
+                <span class="essay-title">{doc.data.title}</span>
+                <span class="essay-badge">/shenzhen/{doc.id}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <script define:vars={{ works: WORKS }}>
+    const triggers = document.querySelectorAll('.work-trigger');
+    const headEl = document.getElementById('bookplate-head');
+    const catEl = document.getElementById('bookplate-cat');
+    const bodyEl = document.getElementById('bookplate-body');
+    const linkEl = document.getElementById('bookplate-link');
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-work-index'));
+        const item = works[idx];
+        if (!item || !headEl || !catEl || !bodyEl || !linkEl) return;
+
+        triggers.forEach((other) => other.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+
+        headEl.textContent = `${String(idx + 1).padStart(2, '0')} · ${item.name}`;
+        catEl.textContent = item.category;
+        bodyEl.textContent = item.note;
+        linkEl.setAttribute('href', item.url);
+        linkEl.textContent = `访问 ${item.domain} ↗`;
+      });
+    });
+  </script>
+</BaseLayout>

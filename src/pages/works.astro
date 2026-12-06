@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { WORKS } from '../data/works';
+---
+
+<BaseLayout title="作品 - Felix" description="Felix 独立设计并发布的 7 个在线网站与独立应用作品。">
+  <section class="page-intro">
+    <span class="salon-kicker">SECTION I &middot; {WORKS.length} LIVE PRODUCTS</span>
+    <h1 class="page-title">造物与作品</h1>
+    <p class="page-desc">
+      从证件照工具、猜歌游戏、串珠图纸编辑器、香水管理 App 到中文开发者安装器，这里收录我独立发布并持续维护的在线产品。
+    </p>
+  </section>
+
+  <section class="works-catalog" aria-label="全部线上作品">
+    {WORKS.map((work, idx) => (
+      <a
+        href={work.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="work-card"
+      >
+        <div>
+          <div class="work-card-top">
+            <span class="work-card-domain">{work.domain}</span>
+            <span class="work-card-cat">{String(idx + 1).padStart(2, '0')} &middot; {work.category}</span>
+          </div>
+          <h2 class="work-card-title">{work.name}</h2>
+          <p class="work-card-desc">{work.note}</p>
+        </div>
+        <div class="work-card-foot">
+          <span>访问产品</span>
+          <span aria-hidden="true">&nearr;</span>
+        </div>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

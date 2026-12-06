@@ -1,0 +1,61 @@
+---
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Felix 的个人网站与数字花园：独立开发、AI 工作流、写作与深圳生活。' } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const isActive = (prefix: string) => pathname.startsWith(prefix);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="salon-shell">
+      <header class="salon-header">
+        <a href="/" class="salon-brand">
+          <span class="salon-brand-name">Felix</span>
+          <span class="salon-brand-sub">in Shenzhen</span>
+        </a>
+        <nav class="salon-nav" aria-label="主导航">
+          <a href="/works/" aria-current={isActive('/works') ? 'page' : undefined}>I. 作品</a>
+          <a href="/wechat/" aria-current={isActive('/wechat') ? 'page' : undefined}>II. 微信文章</a>
+          <a href="/blog/" aria-current={isActive('/blog') ? 'page' : undefined}>III. 文章</a>
+          <a href="/shenzhen/" aria-current={isActive('/shenzhen') ? 'page' : undefined}>IV. 深圳</a>
+          <a href="/about/" aria-current={isActive('/about') ? 'page' : undefined}>V. 关于</a>
+        </nav>
+      </header>
+
+      <main class="salon-main">
+        <slot />
+      </main>
+
+      <footer class="salon-footer">
+        <div class="salon-footer-links">
+          <a href="/works/">作品</a>
+          <a href="/wechat/">微信文章</a>
+          <a href="/blog/">文章档案</a>
+          <a href="/shenzhen/">深圳指南</a>
+          <a href="/about/">关于与联络</a>
+        </div>
+        <span class="salon-colophon">FELIX.GARDEN &middot; OBSIDIAN &amp; ASTRO &copy; {new Date().getFullYear()}</span>
+      </footer>
+    </div>
+  </body>
+</html>

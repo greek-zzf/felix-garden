@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('wechat')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const byYear = new Map<string, typeof posts>();
+for (const post of posts) {
+  const year = String(post.data.date.getFullYear());
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+
+const years = Array.from(byYear.entries());
+const formatMonthDay = (d: Date) =>
+  `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title="微信文章 - Felix" description="Felix 的微信公众号文章归档：独立开发出海、AI 工具工作流与真实复盘。">
+  <section class="page-intro">
+    <span class="salon-kicker">SECTION I &middot; WECHAT ARCHIVE ({posts.length})</span>
+    <h1 class="page-title">微信文章</h1>
+    <p class="page-desc">
+      关于独立开发出海、AI Agent 工作流、产品实验与真实收入复盘的公开写作。
+    </p>
+  </section>
+
+  {years.map(([year, list]) => (
+    <section class="salon-chapter" aria-label={`${year} 年文章`}>
+      <div class="salon-chapter-aside">
+        <span class="salon-roman">{year}</span>
+        <span class="salon-chapter-meta">{list.length} ESSAYS</span>
+      </div>
+      <div class="salon-chapter-body">
+        <ul class="essay-list">
+          {list.map((post) => (
+            <li>
+              <a href={`/wechat/${post.id}/`} class="essay-row">
+                <span class="essay-title">{post.data.title}</span>
+                <time class="essay-date" datetime={post.data.date.toISOString().slice(0, 10)}>
+                  {formatMonthDay(post.data.date)}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

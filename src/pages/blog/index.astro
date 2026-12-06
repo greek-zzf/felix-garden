@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const byYear = new Map<string, typeof posts>();
+for (const post of posts) {
+  const year = String(post.data.date.getFullYear());
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+
+const years = Array.from(byYear.entries());
+const formatMonthDay = (d: Date) =>
+  `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title="文章 - Felix" description="Felix 的技术笔记、系统思考与个人觉察归档。">
+  <section class="page-intro">
+    <span class="salon-kicker">SECTION II &middot; BLOG ARCHIVE ({posts.length})</span>
+    <h1 class="page-title">文章档案</h1>
+    <p class="page-desc">
+      从后端架构、分布式系统到个人觉察与年度复盘的长期笔记沉淀。
+    </p>
+  </section>
+
+  {years.map(([year, list]) => (
+    <section class="salon-chapter" aria-label={`${year} 年文章`}>
+      <div class="salon-chapter-aside">
+        <span class="salon-roman">{year}</span>
+        <span class="salon-chapter-meta">{list.length} NOTES</span>
+      </div>
+      <div class="salon-chapter-body">
+        <ul class="essay-list">
+          {list.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`} class="essay-row">
+                <span class="essay-title">{post.data.title}</span>
+                <time class="essay-date" datetime={post.data.date.toISOString().slice(0, 10)}>
+                  {formatMonthDay(post.data.date)}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

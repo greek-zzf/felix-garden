@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('shenzhen');
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+---
+
+<BaseLayout title={`${doc.data.title} - 深圳 - Felix`} description={doc.data.description}>
+  <article class="article-wrap">
+    <a href="/shenzhen/" class="article-back">&larr; 返回深圳指南</a>
+
+    <header class="article-header">
+      <span class="salon-kicker">SHENZHEN FIELD NOTE</span>
+      <h1 class="article-title">{doc.data.title}</h1>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <a href="/shenzhen/" class="inline-arrow-link">&larr; 返回深圳生活指南</a>
+      <a href="/" class="inline-arrow-link">回到首页 &rarr;</a>
+    </footer>
+  </article>
+</BaseLayout>
