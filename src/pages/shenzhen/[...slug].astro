@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const docs = await getCollection('shenzhen');
@@ -12,15 +13,57 @@ export async function getStaticPaths() {
 
 const { doc } = Astro.props;
 const { Content } = await render(doc);
+const dateStr = doc.data.date.toISOString().slice(0, 10);
+const updatedStr = doc.data.updated ? doc.data.updated.toISOString().slice(0, 10) : undefined;
+const pageUrl = `/shenzhen/${doc.id}/`;
+
+const schema = [
+  buildArticleSchema({
+    type: 'Article',
+    title: doc.data.title,
+    description: doc.data.description,
+    url: pageUrl,
+    datePublished: doc.data.date,
+    dateModified: doc.data.updated,
+    image: doc.data.cover ?? '/images/salon/shenzhen-coffee.jpg',
+    tags: doc.data.tags,
+    section: '深圳生活指南',
+  }),
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '深圳', url: '/shenzhen/' },
+    { name: doc.data.title, url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout title={`${doc.data.title} - 深圳 - Felix`} description={doc.data.description}>
+<BaseLayout
+  title={`${doc.data.title} - 深圳 - Felix`}
+  description={doc.data.description}
+  ogImage={doc.data.cover ?? '/images/salon/shenzhen-coffee.jpg'}
+  ogType="article"
+  publishedTime={doc.data.date.toISOString()}
+  modifiedTime={(doc.data.updated ?? doc.data.date).toISOString()}
+  tags={doc.data.tags}
+  schema={schema}
+>
   <article class="article-wrap">
     <a href="/shenzhen/" class="article-back">&larr; 返回深圳指南</a>
 
     <header class="article-header">
       <span class="salon-kicker">SHENZHEN FIELD NOTE</span>
       <h1 class="article-title">{doc.data.title}</h1>
+      <p class="article-meta">
+        <span>By <a href="/about/">Felix</a></span>
+        <span aria-hidden="true">&middot;</span>
+        <time datetime={dateStr}>{dateStr}</time>
+        {updatedStr && updatedStr !== dateStr && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span>更新于 <time datetime={updatedStr}>{updatedStr}</time></span>
+          </>
+        )}
+      </p>
     </header>
 
     <div class="prose">

@@ -1,9 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { WORKS } from '../data/works';
+import { buildBreadcrumbSchema, buildWorksItemListSchema } from '../utils/seo';
+
+const schema = [
+  buildWorksItemListSchema(WORKS),
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '作品', url: '/works/' },
+  ]),
+];
 ---
 
-<BaseLayout title="作品 - Felix" description="Felix 独立设计并发布的 7 个在线网站与独立应用作品。">
+<BaseLayout
+  title="作品 - Felix"
+  description="Felix 独立设计并发布的 7 个在线网站与独立应用作品：Passport Size Photo、Songless、龙虾俱乐部、Bubble Letters、Claude Code 安装器、NoseBox 与 Loomet。"
+  schema={schema}
+>
   <section class="page-intro">
     <span class="salon-kicker">SECTION I &middot; {WORKS.length} LIVE PRODUCTS</span>
     <h1 class="page-title">造物与作品</h1>

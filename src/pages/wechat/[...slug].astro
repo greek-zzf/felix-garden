@@ -1,21 +1,58 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('wechat');
-  return posts.map((post) => ({
+  const posts = (await getCollection('wechat')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return posts.map((post, idx) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      prevPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+      nextPost: idx > 0 ? posts[idx - 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 const dateStr = post.data.date.toISOString().slice(0, 10);
+const updatedStr = post.data.updated ? post.data.updated.toISOString().slice(0, 10) : undefined;
+const pageUrl = `/wechat/${post.id}/`;
+
+const schema = [
+  buildArticleSchema({
+    type: 'BlogPosting',
+    title: post.data.title,
+    description: post.data.description,
+    url: pageUrl,
+    datePublished: post.data.date,
+    dateModified: post.data.updated,
+    image: post.data.cover,
+    tags: post.data.tags,
+    section: '微信文章',
+  }),
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '微信文章', url: '/wechat/' },
+    { name: post.data.title, url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout title={`${post.data.title} - Felix`} description={post.data.description}>
+<BaseLayout
+  title={`${post.data.title} - Felix`}
+  description={post.data.description}
+  ogImage={post.data.cover}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+  modifiedTime={(post.data.updated ?? post.data.date).toISOString()}
+  tags={post.data.tags}
+  schema={schema}
+>
   <article class="article-wrap">
     <a href="/wechat/" class="article-back">&larr; 返回微信文章</a>
 
@@ -23,7 +60,15 @@ const dateStr = post.data.date.toISOString().slice(0, 10);
       <span class="salon-kicker">WECHAT ESSAY</span>
       <h1 class="article-title">{post.data.title}</h1>
       <p class="article-meta">
+        <span>By <a href="/about/">Felix</a></span>
+        <span aria-hidden="true">&middot;</span>
         <time datetime={dateStr}>{dateStr}</time>
+        {updatedStr && updatedStr !== dateStr && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span>更新于 <time datetime={updatedStr}>{updatedStr}</time></span>
+          </>
+        )}
         {post.data.tags.map((tag) => (
           <span class="article-tag">#{tag}</span>
         ))}
@@ -35,8 +80,20 @@ const dateStr = post.data.date.toISOString().slice(0, 10);
     </div>
 
     <footer class="article-footer">
-      <a href="/wechat/" class="inline-arrow-link">&larr; 浏览全部微信文章</a>
-      <a href="/" class="inline-arrow-link">回到首页 &rarr;</a>
+      {prevPost ? (
+        <a href={`/wechat/${prevPost.id}/`} class="inline-arrow-link">
+          &larr; 上一篇：{prevPost.data.title}
+        </a>
+      ) : (
+        <a href="/wechat/" class="inline-arrow-link">&larr; 浏览全部微信文章</a>
+      )}
+      {nextPost ? (
+        <a href={`/wechat/${nextPost.id}/`} class="inline-arrow-link">
+          下一篇：{nextPost.data.title} &rarr;
+        </a>
+      ) : (
+        <a href="/" class="inline-arrow-link">回到首页 &rarr;</a>
+      )}
     </footer>
   </article>
 </BaseLayout>

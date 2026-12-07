@@ -1,8 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${SITE.url}/about/#profile`,
+    url: `${SITE.url}/about/`,
+    name: '关于 Felix 与 felix.garden',
+    mainEntity: { '@id': `${SITE.url}/#person` },
+  },
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '关于', url: '/about/' },
+  ]),
+];
 ---
 
-<BaseLayout title="关于 - Felix" description="关于 Felix：前五年 Java 后端工程师，现居深圳的全职独立开发者、AI 工作流实践者与写作者。">
+<BaseLayout
+  title="关于 - Felix"
+  description="关于 Felix：前五年 Java 后端工程师，现居深圳的全职独立开发者、AI 工作流实践者与写作者。"
+  schema={schema}
+>
   <section class="page-intro">
     <span class="salon-kicker">SECTION IV &middot; ABOUT &amp; COLOPHON</span>
     <h1 class="page-title">关于我与这座花园</h1>
@@ -66,6 +86,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
     <div class="salon-chapter-body">
       <ul class="essay-list">
+        {SITE.author.socials.map((social) => (
+          <li>
+            <a
+              href={social.url}
+              target="_blank"
+              rel="me noopener noreferrer"
+              class="essay-row"
+            >
+              <span class="essay-title">{social.label}</span>
+              <span class="essay-badge">{social.handle} &nearr;</span>
+            </a>
+          </li>
+        ))}
         <li>
           <a href="/wechat/" class="essay-row">
             <span class="essay-title">微信公众号文章归档</span>

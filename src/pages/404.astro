@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - Felix"
+  description="你访问的页面不存在或已移动。可以回到首页或浏览 Felix 的作品与文章归档。"
+  noindex={true}
+>
+  <section class="page-intro">
+    <span class="salon-kicker">404 &middot; NOT FOUND</span>
+    <h1 class="page-title">这页不在花园里</h1>
+    <p class="page-desc">
+      链接可能已失效，或者这篇笔记尚未公开。你可以回到首页，或者从下面的入口继续浏览。
+    </p>
+  </section>
+
+  <section class="salon-chapter">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">INDEX</span>
+      <h2 class="salon-chapter-title">常用入口</h2>
+    </div>
+    <div class="salon-chapter-body">
+      <ul class="essay-list">
+        <li>
+          <a href="/" class="essay-row">
+            <span class="essay-title">回到首页</span>
+            <span class="essay-badge">/ &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/works/" class="essay-row">
+            <span class="essay-title">造物与作品</span>
+            <span class="essay-badge">/works/ &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/wechat/" class="essay-row">
+            <span class="essay-title">微信文章归档</span>
+            <span class="essay-badge">/wechat/ &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/blog/" class="essay-row">
+            <span class="essay-title">技术笔记与个人觉察</span>
+            <span class="essay-badge">/blog/ &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/shenzhen/" class="essay-row">
+            <span class="essay-title">深圳生活指南</span>
+            <span class="essay-badge">/shenzhen/ &rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -53,8 +53,7 @@ function toSlug(relPath) {
     .join('/');
 }
 
-function normalizeDate(data, filePath) {
-  const raw = data.date ?? data['date created'] ?? data.created ?? data.updated;
+function parseOptionalDate(raw) {
   if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
     return raw.toISOString().slice(0, 10);
   }
@@ -64,6 +63,13 @@ function normalizeDate(data, filePath) {
       return parsed.toISOString().slice(0, 10);
     }
   }
+  return null;
+}
+
+function normalizeDate(data, filePath) {
+  const raw = data.date ?? data['date created'] ?? data.created ?? data.updated;
+  const parsed = parseOptionalDate(raw);
+  if (parsed) return parsed;
   const stat = fs.statSync(filePath);
   return stat.mtime.toISOString().slice(0, 10);
 }
@@ -315,12 +321,23 @@ for (const entry of entries) {
     description: extractDescription(transformedBody, data.description),
   };
 
+  const updatedDate = parseOptionalDate(data.updated ?? data['date modified'] ?? data.modified);
+  if (updatedDate && updatedDate !== frontmatter.date) {
+    frontmatter.updated = updatedDate;
+  }
+
   if (typeof data.category === 'string' && data.category.trim()) {
     frontmatter.category = data.category.trim();
   }
   const cover = data.cover || data.index_img;
   if (typeof cover === 'string' && cover.trim()) {
-    frontmatter.cover = cover.trim();
+    const trimmedCover = cover.trim();
+    if (/^(https?:)?\/\//i.test(trimmedCover) || trimmedCover.startsWith('/')) {
+      frontmatter.cover = trimmedCover;
+    } else {
+      const asset = resolveAsset(trimmedCover, sourceFileDir);
+      frontmatter.cover = asset ? copyAsset(asset) : trimmedCover;
+    }
   }
 
   const output = matter.stringify(transformedBody.trimStart(), frontmatter);

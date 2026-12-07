@@ -1,0 +1,11 @@
+# felix.garden — Search & AI Crawlers Policy
+# Allow all search engines, AI search discovery bots, and AI agents.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://felix.garden/sitemap.xml
+
+# Machine-readable AI context files:
+# https://felix.garden/llms.txt
+# https://felix.garden/llms-full.txt

@@ -1,30 +1,91 @@
 ---
 import '../styles/base.css';
+import { SITE } from '../data/site';
+import { buildGraph, cleanDescription, resolveOgImage, toAbsoluteUrl } from '../utils/seo';
 
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  tags?: string[];
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = 'Felix 的个人网站与数字花园：独立开发、AI 工作流、写作与深圳生活。' } = Astro.props;
+const {
+  title,
+  description = SITE.defaultDescription,
+  ogImage,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  noindex = false,
+  schema = [],
+} = Astro.props;
+
 const pathname = Astro.url.pathname;
+const canonicalUrl = toAbsoluteUrl(pathname);
+const metaDescription = cleanDescription(description);
+const metaImage = resolveOgImage(ogImage);
+const jsonLd = buildGraph(schema);
 
 const isActive = (prefix: string) => pathname.startsWith(prefix);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={SITE.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="author" content={SITE.author.name} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS Feed`} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.siteName} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={metaImage} />
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {ogType === 'article' && <meta property="article:author" content={SITE.author.url} />}
+    {ogType === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.author.twitterHandle} />
+    <meta name="twitter:creator" content={SITE.author.twitterHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={metaImage} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
     />
-    <title>{title}</title>
   </head>
   <body>
     <div class="salon-shell">
@@ -53,6 +114,8 @@ const isActive = (prefix: string) => pathname.startsWith(prefix);
           <a href="/blog/">文章档案</a>
           <a href="/shenzhen/">深圳指南</a>
           <a href="/about/">关于与联络</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/llms.txt">llms.txt</a>
         </div>
         <span class="salon-colophon">FELIX.GARDEN &middot; OBSIDIAN &amp; ASTRO &copy; {new Date().getFullYear()}</span>
       </footer>

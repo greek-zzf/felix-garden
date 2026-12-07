@@ -5,6 +5,7 @@ import { z } from 'astro/zod';
 const articleSchema = z.object({
   title: z.string(),
   date: z.coerce.date(),
+  updated: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
   description: z.string().default(''),
   category: z.string().optional(),
