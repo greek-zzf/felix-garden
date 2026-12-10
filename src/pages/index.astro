@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { WORKS } from '../data/works';
+import { SITE } from '../data/site';
 
 const sortByDateDesc = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
   b.data.date.getTime() - a.data.date.getTime();
@@ -64,7 +65,10 @@ const formatMonthYear = (d: Date) =>
           <img
             src="/images/salon/desk-study.jpg"
             alt="晨光下的浅橡木书桌、亚麻精装笔记本与手冲咖啡"
+            width="896"
+            height="1200"
             loading="eager"
+            fetchpriority="high"
           />
         </div>
       </div>
@@ -159,7 +163,10 @@ const formatMonthYear = (d: Date) =>
           <img
             src="/images/salon/shenzhen-coffee.jpg"
             alt="午后阳光洒落的深圳手冲咖啡馆吧台"
+            width="1200"
+            height="896"
             loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="diptych-copy">
@@ -184,6 +191,34 @@ const formatMonthYear = (d: Date) =>
           ))}
         </ul>
       )}
+    </div>
+  </section>
+
+  <!-- CHAPTER IV: About teaser (entity facts for SEO/GEO + path to /about/) -->
+  <section id="about" class="salon-chapter" aria-label="关于 Felix">
+    <div class="salon-chapter-aside">
+      <span class="salon-roman">IV.</span>
+      <h2 class="salon-chapter-title">关于 Felix</h2>
+      <span class="salon-chapter-meta">FELIX &middot; SHENZHEN</span>
+    </div>
+
+    <div class="salon-chapter-body about-teaser">
+      <p class="about-teaser-lead">
+        Felix，现居深圳的独立开发者。2020 年起做了五年 Java 后端，后期负责过公司的 AI 相关服务；2025 年 12 月起全职做独立开发与 AI 出海，目前维护 {WORKS.length} 个线上产品，并在公众号和这里持续公开写作。
+      </p>
+      <p class="about-teaser-note">
+        我更愿意写真实的数字：全职半年时，所有产品加起来只赚了一千块人民币。比起「必须成功」，现在更相信坚持是能力，放弃是智慧。
+      </p>
+      <a href="/about/" class="inline-arrow-link">关于 Felix：从 Java 后端到独立开发 &rarr;</a>
+      <ul class="about-teaser-socials" aria-label="社交账号">
+        {SITE.author.socials.map((social) => (
+          <li>
+            <a href={social.url} target="_blank" rel="me noopener noreferrer">
+              {social.label} <span aria-hidden="true">&nearr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

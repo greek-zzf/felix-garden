@@ -291,7 +291,7 @@ img {
 
 .arch-caption {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: var(--muted);
 }
@@ -310,6 +310,8 @@ img {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  position: sticky;
+  top: 40px;
 }
 
 .salon-roman {
@@ -329,14 +331,14 @@ img {
 
 .salon-chapter-meta {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 
 .salon-chapter-link {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--terracotta);
   text-decoration: underline;
@@ -393,7 +395,7 @@ img {
 
 .work-trigger-tag {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--muted);
   white-space: nowrap;
@@ -554,8 +556,14 @@ img {
 
 .essay-badge {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
+}
+
+/* Fixed-width meta columns so badges and dates line up row to row */
+.essay-meta-right .essay-badge {
+  min-width: 4.5em;
+  text-align: right;
 }
 
 .essay-date {
@@ -563,6 +571,8 @@ img {
   font-style: italic;
   font-size: 15px;
   color: var(--muted);
+  min-width: 8.2em;
+  text-align: right;
 }
 
 /* Shenzhen Diptych */
@@ -617,6 +627,42 @@ img {
   border-bottom: 1px solid var(--terracotta);
   align-self: flex-start;
   padding-bottom: 3px;
+}
+
+/* Homepage About Teaser */
+.about-teaser {
+  gap: 18px;
+  max-width: 680px;
+}
+
+.about-teaser-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.95;
+  color: var(--forest);
+}
+
+.about-teaser-note {
+  margin: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--terracotta);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--forest-soft);
+}
+
+.about-teaser-socials {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 /* Collection Archive Header */
@@ -861,6 +907,10 @@ img {
     padding-top: 40px;
   }
 
+  .salon-chapter-aside {
+    position: static;
+  }
+
   .salon-diptych {
     grid-template-columns: 1fr;
   }
@@ -874,6 +924,12 @@ img {
   .essay-row {
     flex-direction: column;
     gap: 6px;
+  }
+
+  .essay-meta-right .essay-badge,
+  .essay-date {
+    min-width: 0;
+    text-align: left;
   }
 
   .work-trigger {
