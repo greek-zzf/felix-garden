@@ -46,6 +46,7 @@ export function buildPersonSchema() {
     url: SITE.url,
     description: SITE.author.description,
     jobTitle: SITE.author.jobTitle,
+    image: `${SITE.url}/images/salon/felix-illustration.jpg`,
     homeLocation: {
       '@type': 'Place',
       name: SITE.author.location,
