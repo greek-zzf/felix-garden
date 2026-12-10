@@ -630,9 +630,40 @@ img {
 }
 
 /* Homepage About Teaser */
+.about-portrait-row {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 40px;
+  align-items: start;
+}
+
 .about-teaser {
+  display: flex;
+  flex-direction: column;
   gap: 18px;
   max-width: 680px;
+}
+
+.about-portrait {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-portrait-mat {
+  aspect-ratio: 896 / 1080;
+}
+
+@media (max-width: 820px) {
+  .about-portrait-row {
+    grid-template-columns: 1fr;
+  }
+
+  .about-portrait {
+    max-width: 320px;
+  }
 }
 
 .about-teaser-lead {

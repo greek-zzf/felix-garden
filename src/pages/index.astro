@@ -202,7 +202,9 @@ const formatMonthYear = (d: Date) =>
       <span class="salon-chapter-meta">FELIX &middot; SHENZHEN</span>
     </div>
 
-    <div class="salon-chapter-body about-teaser">
+    <div class="salon-chapter-body">
+      <div class="about-portrait-row">
+      <div class="about-teaser">
       <p class="about-teaser-lead">
         Felix，现居深圳的独立开发者。2020 年起做了五年 Java 后端，后期负责过公司的 AI 相关服务；2025 年 12 月起全职做独立开发与 AI 出海，目前维护 {WORKS.length} 个线上产品，并在公众号和这里持续公开写作。
       </p>
@@ -219,6 +221,21 @@ const formatMonthYear = (d: Date) =>
           </li>
         ))}
       </ul>
+      </div>
+      <figure class="about-portrait">
+        <div class="matted-photo about-portrait-mat">
+          <img
+            src="/images/salon/felix-illustration.jpg"
+            alt="插画：戴墨镜、穿紫色 T 恤的 Felix 坐在海边的藤编爱心秋千上比耶"
+            width="896"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="arch-caption">FELIX &middot; BY THE SEA</figcaption>
+      </figure>
+      </div>
     </div>
   </section>
 
