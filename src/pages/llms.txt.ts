@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${SITE.defaultDescription}`,
     '',
-    'Felix 是一名前五年 Java 后端工程师，现居中国深圳，全职从事独立开发（Indie Hacking）、AI Agent 工作流实践与公开写作。本站基于 Obsidian 数字花园与 Astro 构建，收录他的线上产品、公众号实操复盘、后端技术笔记与深圳城市生活指南。',
+    'Felix 是一名前五年 Java 后端工程师，现居中国深圳，自 2025 年 12 月起全职从事独立开发（Indie Hacking）、AI Agent 工作流实践与公开写作。本站基于 Obsidian 数字花园与 Astro 构建，收录他的线上产品、公众号实操复盘、后端技术笔记与深圳城市生活指南。',
     '',
     '## Core Pages',
     '',
