@@ -30,8 +30,8 @@ The chicken has crispy skin and firm, tender meat, served hot straight from the 
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202409282251525.jpeg)
+![](https://image.felix.garden/image/202409282251525.jpeg)
 
-![](https://picture.wszzf.top/image/202409282125961.jpeg)
+![](https://image.felix.garden/image/202409282125961.jpeg)
 
-![](https://picture.wszzf.top/image/202409282125969.jpeg)
+![](https://image.felix.garden/image/202409282125969.jpeg)

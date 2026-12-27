@@ -10,7 +10,7 @@ description: >-
   后面一个个补上包的位置，并且保证不遗漏传递性依赖的
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java%E5%8C%85%E7%AE%A1%E7%90%86/cover.png
+  https://image.felix.garden/image/picture/Java%E5%8C%85%E7%AE%A1%E7%90%86/cover.png
 ---
 java 程序的本质就是在拼接命令行，如何拼接的细节，都由 ide 帮我们实现了。假如我们在程序中添加一个包，我们只需要 java -cp 后面补上包的位置，以及这个包依赖的其他包的位置。 当程序中引用的包越来越多时，带来传递性依赖也会越来越多，要在 Java -cp 后面一个个补上包的位置，并且保证不遗漏传递性依赖的包，并且还要保证包不能同名。这将是一比巨大的工作量，费时费力，还容易出错。
 
@@ -86,7 +86,7 @@ Maven 的包按照约定为所有的包编号，方便检索。例如要在项�
 **maven 解决传递性依赖带来的包冲突问题**
 
 假设你的项目有以下依赖。A 依赖 C，C 依赖 D 的0.2版本；B 依赖 D 的 0.1版本。
- ![image.png](https://picture.wszzf.top/image/picture/Java%E5%8C%85%E7%AE%A1%E7%90%86/90d36004-cdb8-47f4-9707-1c5d3ef77706.png)
+ ![image.png](https://image.felix.garden/image/picture/Java%E5%8C%85%E7%AE%A1%E7%90%86/90d36004-cdb8-47f4-9707-1c5d3ef77706.png)
 
 如果按照图上所示，把所有的包都下载，势必会造成前面的 Classpath hell 问题，因为两个包 D 同名了。首先，maven 会根据包的 groupId 和 artifactId 来判断是否为同一个。存在相同的包 maven 就会帮我们自动解决。
 

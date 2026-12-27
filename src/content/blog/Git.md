@@ -5,7 +5,7 @@ tags:
   - Git
 description: 了解一门新的技术或者工具都要问这几个问题：它是什么？它有什么用？
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/Git/cover.png'
+cover: 'https://image.felix.garden/image/picture/Git/cover.png'
 ---
 # Git 简介
 

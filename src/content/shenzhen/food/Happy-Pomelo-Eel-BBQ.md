@@ -28,18 +28,18 @@ However, the service resources were a bit tight. Often one waiter 💁 had to he
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202410122149610.jpeg)
+![](https://image.felix.garden/image/202410122149610.jpeg)
 
-![](https://picture.wszzf.top/image/202410122149632.jpg)
+![](https://image.felix.garden/image/202410122149632.jpg)
 
-![](https://picture.wszzf.top/image/202410122149646.jpg)
+![](https://image.felix.garden/image/202410122149646.jpg)
 
-![](https://picture.wszzf.top/image/202410122149659.jpg)
+![](https://image.felix.garden/image/202410122149659.jpg)
 
-![](https://picture.wszzf.top/image/202410122149674.jpg)
+![](https://image.felix.garden/image/202410122149674.jpg)
 
-![](https://picture.wszzf.top/image/202410122149684.jpg)
+![](https://image.felix.garden/image/202410122149684.jpg)
 
-![](https://picture.wszzf.top/image/202410122149696.jpg)
+![](https://image.felix.garden/image/202410122149696.jpg)
 
-![](https://picture.wszzf.top/image/202410122149707.jpg)
+![](https://image.felix.garden/image/202410122149707.jpg)

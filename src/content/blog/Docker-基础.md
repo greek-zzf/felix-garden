@@ -5,7 +5,7 @@ tags:
   - Docker
 description: 软件的依赖，开发环境不确定性，导致部署软件项目是一件令人头疼的事。
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/Docker%E5%9F%BA%E7%A1%80/cover.png'
+cover: 'https://image.felix.garden/image/picture/Docker%E5%9F%BA%E7%A1%80/cover.png'
 ---
 软件的依赖，开发环境不确定性，导致部署软件项目是一件令人头疼的事。
 
@@ -113,7 +113,7 @@ docker build <dockerfile 所在目录>
 ## 发布自己的镜像
 
 可以通过上面的步骤，自己编写了一个 Dockerfile，并且使用该文件构建一个镜像。如图：
-![image.png](https://picture.wszzf.top/image/picture/Docker%E5%9F%BA%E7%A1%80/cb2c1d1e-f3d5-4401-a041-d0af4089e3a5.png)
+![image.png](https://image.felix.garden/image/picture/Docker%E5%9F%BA%E7%A1%80/cb2c1d1e-f3d5-4401-a041-d0af4089e3a5.png)
 
 由于新构建的镜像是没有名字的，为了方便后续使用我们可以给它取个名字。我们可以使用如下命令：
 ```shell
@@ -121,10 +121,10 @@ docker tag cf6ef720090d zzf:1.0.0
 ```
 
 再次查看我们的镜像
-![image.png](https://picture.wszzf.top/image/picture/Docker%E5%9F%BA%E7%A1%80/a07b120e-37c5-4ddf-84ad-444a6622e869.png)
+![image.png](https://image.felix.garden/image/picture/Docker%E5%9F%BA%E7%A1%80/a07b120e-37c5-4ddf-84ad-444a6622e869.png)
 
 可以看到 `REPOSITORY` 那一栏名字变成了 `zzf`，`TAG`栏也变成了 `1.0.0`。需要特别声明的是，`REPOSITORY`那一栏的名称，定义了镜像的 push 和 pull 地址，由于我们命令为 `zzf`，并没有给镜像设置地址，因此当我们 push 的时候，docker 会使用默认的 docker 官方仓库的地址，如图：
-![image.png](https://picture.wszzf.top/image/picture/Docker%E5%9F%BA%E7%A1%80/c7b36c39-9367-4528-ab5e-0088e06224c2.png)
+![image.png](https://image.felix.garden/image/picture/Docker%E5%9F%BA%E7%A1%80/c7b36c39-9367-4528-ab5e-0088e06224c2.png)
 
 为了发布到自己的 docker 仓库中去，我们需要注册一个 Docker 账号。然后把我们的镜像名称改成如下:
 ```shell
@@ -132,7 +132,7 @@ docker tag cf6ef720090d wszzh/zzf:latest
 ```
 
 只需要在镜像名前加上 docker 用户名加 `/`，即可。这样使用 docker push 命令就能推送到我们的仓库，如图：
-![image.png](https://picture.wszzf.top/image/picture/Docker%E5%9F%BA%E7%A1%80/0011501c-d73f-4819-b9a1-2409b4de1e51.png)
+![image.png](https://image.felix.garden/image/picture/Docker%E5%9F%BA%E7%A1%80/0011501c-d73f-4819-b9a1-2409b4de1e51.png)
 这样就推送成功，我们可以登录自己的 Docker 账户查看该镜像。需要使用的时候只需要使用如下命令即可拉取我们自己的镜像，如果有多个版本，则需要在镜像地址后面加冒号跟上对应的版本号即可。
 ```shell
 docker pull wszzh/zzf

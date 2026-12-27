@@ -32,10 +32,10 @@ I personally **do not recommend** the "Thai Style Boneless Chicken Feet." The se
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202409291637484.jpeg)
+![](https://image.felix.garden/image/202409291637484.jpeg)
 
-![](https://picture.wszzf.top/image/202409291637504.jpeg)
+![](https://image.felix.garden/image/202409291637504.jpeg)
 
-![](https://picture.wszzf.top/image/202409291637519.jpeg)
+![](https://image.felix.garden/image/202409291637519.jpeg)
 
-![](https://picture.wszzf.top/image/202409291637540.jpeg)
+![](https://image.felix.garden/image/202409291637540.jpeg)

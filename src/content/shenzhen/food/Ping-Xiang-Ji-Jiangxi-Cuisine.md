@@ -36,12 +36,12 @@ Jiangxi Cuisine - Ganbei Style. I rushed there right after work. We ordered a **
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202411071638263.jpeg)
+![](https://image.felix.garden/image/202411071638263.jpeg)
 
-![](https://picture.wszzf.top/image/202411071638287.jpeg)
+![](https://image.felix.garden/image/202411071638287.jpeg)
 
-![](https://picture.wszzf.top/image/202411071638300.jpeg)
+![](https://image.felix.garden/image/202411071638300.jpeg)
 
-![](https://picture.wszzf.top/image/202411071638313.jpeg)
+![](https://image.felix.garden/image/202411071638313.jpeg)
 
-![](https://picture.wszzf.top/image/202411071638340.jpeg)
+![](https://image.felix.garden/image/202411071638340.jpeg)

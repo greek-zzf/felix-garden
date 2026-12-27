@@ -6,7 +6,7 @@ tags:
 description: 假设你刚接手一个项目，这时线上出现了一个 bug，因为对业务不熟悉加上老板施压，导致 bug 定位过程异常艰难，开始焦头烂额。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/GitBisect%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/cover.png
+  https://image.felix.garden/image/picture/GitBisect%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/cover.png
 ---
 假设你刚接手一个项目，这时线上出现了一个 bug，因为对业务不熟悉加上老板施压，导致 bug 定位过程异常艰难，开始焦头烂额。
 
@@ -14,7 +14,7 @@ cover: >-
 
 于是你确认了bug 存在的 commit 区间，使用二分查找来找 `bug commit` ，假设 bug 存在的 commit 区间是（3 ~ 10），你开始了如下过程：
 
-![find-bug-commit.png](https://picture.wszzf.top/image/picture/GitBisect%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/09b81c4f-3a12-469e-aa3d-2bd9bfcb8fa7.png)
+![find-bug-commit.png](https://image.felix.garden/image/picture/GitBisect%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/09b81c4f-3a12-469e-aa3d-2bd9bfcb8fa7.png)
 
 你确定了 3 是没有 bug ，10 有 bug，于是使用二分查找，找到 6，判断 6 有 bug。继续缩小范围，最终找到了第一次出现 bug 的 commit 是 4，就能确定 bug 是 4 引入的。
 

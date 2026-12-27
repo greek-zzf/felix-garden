@@ -7,7 +7,7 @@ tags:
 description: 密码学是一门很复杂的学科，全是数学证明。除非你要开发加密相关的系统，不然没有必要了深解的太深入。
 category: 国外翻译文章
 cover: >-
-  https://picture.wszzf.top/image/picture/HTTPS%E4%B8%8E%E4%BF%A1%E9%B8%BD/cover.png
+  https://image.felix.garden/image/picture/HTTPS%E4%B8%8E%E4%BF%A1%E9%B8%BD/cover.png
 ---
 >本文翻译自国外的技术文章，原文[链接](https://baida.dev/articles/https-explained-with-carrier-pigeons)。
 

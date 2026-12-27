@@ -9,7 +9,7 @@ description: >-
   HashSet，TreeSet……。List 的实现有 ArrayList，LinkedList ……。也就是说我们日常使用的集合类都基本是
   Collection 接口的实现。
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/Collection/cover.png'
+cover: 'https://image.felix.garden/image/picture/Collection/cover.png'
 ---
 # 什么是 Collection
 
@@ -97,15 +97,15 @@ ArrayList 是 Java 世界中，最常用的实现。既然是最常用的实现�
 
 我们直接查看 ArrayList 的 add 方法源代码，如下。
 
-![image.png](https://picture.wszzf.top/image/picture/Collection/7f8d3ac4-c857-44f1-8059-0f25f5d926df.png)
+![image.png](https://image.felix.garden/image/picture/Collection/7f8d3ac4-c857-44f1-8059-0f25f5d926df.png)
 可以发现在添加元素前，使用了 ensureCapacityInternal 方法，来确保可以添加。我们可以在 ensureCapacityInternal 的实现方法中找到 grow 方法，这个方法就是 ArrayList 扩容的秘密。
 
-![image.png](https://picture.wszzf.top/image/picture/Collection/5b73daa1-eb23-4706-b5a4-67b333140334.png)
+![image.png](https://image.felix.garden/image/picture/Collection/5b73daa1-eb23-4706-b5a4-67b333140334.png)
 可以看到代码中的 newCapacity = oldCapacity + (oldCapacity >> 1)，表示的扩容后，新容量等于旧容量加上旧容量右移一位。右移可以理解为除以 n^2，此处就是旧容量除以1的2次方，相加之后新容量就是旧容量的1.5倍。**ArrayList 扩容机制简述就是：创建一个更大的空间，空间容量为原来容量的1.5倍，然后把所有元素拷贝过去，完成扩容。**
 
 说到这里还有个问题没有解决，既然 ArrayList 容量是有限的，那么**我们直接 new 一个 ArrayList 的初始容量是多少呢？**其实源代码已经给出答案了。
 
-![image.png](https://picture.wszzf.top/image/picture/Collection/dd0e6e82-2b84-4a18-a78d-b61ffa2ad050.png)
+![image.png](https://image.felix.garden/image/picture/Collection/dd0e6e82-2b84-4a18-a78d-b61ffa2ad050.png)
 构造方法注释中标明，初始化容量是10。但我用 debug 调试的时候，发现初始容量并不是我们 new 的时候就创建好了，而是当我们往里面添加第一个元素时，触发了 ArrayList 的扩容机制，扩容成一个容量是10的新空间，再把我们要添加的元素放进新空间中。这属于懒加载机制，当我们需要添加元素时，才真正开辟空间。
 
 # Set

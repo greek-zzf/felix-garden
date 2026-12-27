@@ -29,6 +29,6 @@ Whether you usually eat beef offal or not, I highly recommend giving this place 
 
 ## 📷 Photos
 
-![02D890B4-F0E5-4D2C-B620-BAA38F3B36C7_1_105_c.jpeg](https://picture.wszzf.top/image/202410132039350.jpeg)
+![02D890B4-F0E5-4D2C-B620-BAA38F3B36C7_1_105_c.jpeg](https://image.felix.garden/image/202410132039350.jpeg)
 
-![](https://picture.wszzf.top/image/202410132040112.jpeg)
+![](https://image.felix.garden/image/202410132040112.jpeg)

@@ -7,7 +7,7 @@ description: >-
   在 Web 开发中，会使用一些技术来维持用户登录状态。此时，你会立刻想到 Session，但如果要你解释为什么能维持登录状态，你也只能说：大概是
   SessionId 之类的，巴拉巴拉。
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/Web%E4%B8%AD%E7%9A%84Session/cover.png'
+cover: 'https://image.felix.garden/image/picture/Web%E4%B8%AD%E7%9A%84Session/cover.png'
 ---
 > 博客参考：https://blog.by24.cn/archives/about-session.html#comment-10457
 > 推荐阅读：http://cryto.net/~joepie91/blog/2016/06/13/stop-using-jwt-for-sessions/
@@ -34,7 +34,7 @@ Session 翻译成「会话」，他表示的是一次「谈话」，谈话期间
 
 当然是登录的时候，把**你的信息**给「存」了起来，用 SessionId 把你的信息关联起来。流程如图：
 
-![image-20230704154258027](https://picture.wszzf.top/image/picture/Web%E4%B8%AD%E7%9A%84Session/image-20230704154258027.png)
+![image-20230704154258027](https://image.felix.garden/image/picture/Web%E4%B8%AD%E7%9A%84Session/image-20230704154258027.png)
 
 用户渣渣丰登录时，服务查找 "zzf" 用户信息，将用户信息存到 `Session存储中心`，然后返回 SessionId。渣渣丰后续的请求都不用再登录了，带上 `SessionId=10010`，服务器去 Session 存储中心查 id 为 `10010` 的数据，便能直接获取用户信息。若找不到，则表示用户未登录，走登录流程即可。
 

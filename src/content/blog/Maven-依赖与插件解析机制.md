@@ -6,7 +6,7 @@ tags:
 description: 劝退提醒：不了解 maven 坐标机制，没有使用过 maven 插件，不了解 maven 插件命令的，可以关闭文章了。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Maven%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%8F%92%E4%BB%B6%E8%A7%A3%E6%9E%90%E6%9C%BA%E5%88%B6/cover.png
+  https://image.felix.garden/image/picture/Maven%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%8F%92%E4%BB%B6%E8%A7%A3%E6%9E%90%E6%9C%BA%E5%88%B6/cover.png
 ---
 **劝退提醒**：不了解 maven 坐标机制，没有使用过 maven 插件，不了解 maven 插件命令的，可以关闭文章了。
 
@@ -105,7 +105,7 @@ maven 的核心插件都在超级 pom 中显示的声明了具体的版本信息
 
 这就需要结合上面的知识了，首先存在一个保存 groupId 和 artifactId 对应关系的文件 maven-metadata.xml，该文件存在 groupId / maven-metadata.xml。由于上面的 dependency 是官方插件，因此 groupId 为 `org.apache.maven.plugins` ，我们去远程仓库找到该文件，如下图。
 
-![image.png](https://picture.wszzf.top/image/picture/Maven%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%8F%92%E4%BB%B6%E8%A7%A3%E6%9E%90%E6%9C%BA%E5%88%B6/91808d7d-667b-4874-bf53-33765521e002.png)
+![image.png](https://image.felix.garden/image/picture/Maven%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%8F%92%E4%BB%B6%E8%A7%A3%E6%9E%90%E6%9C%BA%E5%88%B6/91808d7d-667b-4874-bf53-33765521e002.png)
 
 我们可以找到插件前缀 dependency 对应的 articfactId 是 `maven-dependency-plugin`，因此插件的完整坐标可以确定了。
 

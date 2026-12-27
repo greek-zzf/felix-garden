@@ -5,7 +5,7 @@ tags:
   - web
 description: ip 主要约定了两件事：如何定位一台设备？如何封装数据报文，以跟其他设备交流？
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/%E6%B5%85%E6%9E%90URL/cover.png'
+cover: 'https://image.felix.garden/image/picture/%E6%B5%85%E6%9E%90URL/cover.png'
 ---
 ## IP
 

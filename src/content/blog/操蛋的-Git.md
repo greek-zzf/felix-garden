@@ -6,7 +6,7 @@ tags:
 description: Git 中的一些抓狂经历，平时遇不到，一遇到就很操蛋。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/%E6%93%8D%E8%9B%8B%E7%9A%84Git/cover.png
+  https://image.felix.garden/image/picture/%E6%93%8D%E8%9B%8B%E7%9A%84Git/cover.png
 ---
 Git 中的一些抓狂经历，平时遇不到，一遇到就很操蛋。
 

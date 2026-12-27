@@ -7,7 +7,7 @@ tags:
 description: '- href（指定要跳转的链接），取值如下'
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/HTML%E5%B8%B8%E7%94%A8%E6%A0%87%E7%AD%BE/cover.png
+  https://image.felix.garden/image/picture/HTML%E5%B8%B8%E7%94%A8%E6%A0%87%E7%AD%BE/cover.png
 ---
 ## a 标签
 
@@ -112,7 +112,7 @@ cover: >-
 </tfoot>
 ```
 
-![image.png](https://picture.wszzf.top/image/picture/HTML%E5%B8%B8%E7%94%A8%E6%A0%87%E7%AD%BE/b13bb768-2d4b-4038-aa44-e996452c2c6f.png)
+![image.png](https://image.felix.garden/image/picture/HTML%E5%B8%B8%E7%94%A8%E6%A0%87%E7%AD%BE/b13bb768-2d4b-4038-aa44-e996452c2c6f.png)
 其中 `小明，小红，小白` 为表头的标题，所以使用 <thead> 标签包裹，并使用 <th> 标签表示表头。 `数学，语文，英语，总分` 也为标题，因此也要用 <th> 标签包裹，总分在 <tfoot> 中，使用 <th> 包裹。这样就实现一个简单的表格。
 
 

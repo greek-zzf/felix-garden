@@ -6,7 +6,7 @@ tags:
 description: 在 Java 中，离开方法的手段可以 靠 return 方法返回，而异常是 return 方法之外，离开方法的手段。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java%E5%BC%82%E5%B8%B8%E4%BD%93%E7%B3%BB/cover.png
+  https://image.felix.garden/image/picture/Java%E5%BC%82%E5%B8%B8%E4%BD%93%E7%B3%BB/cover.png
 ---
 在 Java 中，离开方法的手段可以 靠 return 方法返回，而**异常是 return 方法之外，离开方法的手段**。
 

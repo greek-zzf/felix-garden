@@ -31,28 +31,28 @@ I ordered a single-person set meal for 58 RMB (Sea Salt Coffee + Fries). The cof
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202409271530334.JPG)
+![](https://image.felix.garden/image/202409271530334.JPG)
 
-![](https://picture.wszzf.top/image/202409271530423.JPG)
+![](https://image.felix.garden/image/202409271530423.JPG)
 
-![](https://picture.wszzf.top/image/202409271530438.JPG)
+![](https://image.felix.garden/image/202409271530438.JPG)
 
-![](https://picture.wszzf.top/image/202409271530448.JPG)
+![](https://image.felix.garden/image/202409271530448.JPG)
 
-![](https://picture.wszzf.top/image/202409271530457.JPG)
+![](https://image.felix.garden/image/202409271530457.JPG)
 
-![](https://picture.wszzf.top/image/202409271530467.JPG)
+![](https://image.felix.garden/image/202409271530467.JPG)
 
-![](https://picture.wszzf.top/image/202409271530476.JPG)
+![](https://image.felix.garden/image/202409271530476.JPG)
 
-![](https://picture.wszzf.top/image/202409271530514.JPG)
+![](https://image.felix.garden/image/202409271530514.JPG)
 
-![](https://picture.wszzf.top/image/202409271530527.JPG)
+![](https://image.felix.garden/image/202409271530527.JPG)
 
-![](https://picture.wszzf.top/image/202409271530553.JPG)
+![](https://image.felix.garden/image/202409271530553.JPG)
 
-![](https://picture.wszzf.top/image/202409271530571.JPG)
+![](https://image.felix.garden/image/202409271530571.JPG)
 
-![](https://picture.wszzf.top/image/202409271530580.JPG)
+![](https://image.felix.garden/image/202409271530580.JPG)
 
-![](https://picture.wszzf.top/image/202409271530588.JPG)
+![](https://image.felix.garden/image/202409271530588.JPG)

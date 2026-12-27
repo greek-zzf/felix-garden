@@ -9,7 +9,7 @@ description: >-
   在背后帮我们进行了命令拼接。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/cover.png
+  https://image.felix.garden/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/cover.png
 ---
 在日常写 Java 程序的工作中，运行，debug 等等操作，本质上都是在进行命令行操作。我们在 IDE 上点击运行，Java 程序就会运行，实际上 IDE 在背后帮我们进行了命令拼接。
 
@@ -54,7 +54,7 @@ public class Main {
 ```
 使用如下命令编辑和运行该程序
 
-![image.png](https://picture.wszzf.top/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/cb5a1ca0-47b2-4f27-adf4-23b88ff755c8.png)
+![image.png](https://image.felix.garden/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/cb5a1ca0-47b2-4f27-adf4-23b88ff755c8.png)
 可以看到使用 `java Main` 运行时，打印为空字符串，而在后面添加 `1 2 3` 三个参数时，打印 `[1,2,3]` 。
 
 `java Main 1 2 3` 表示，调用 java 这个可执行程序，然后把 `Main 1 2 3` 这四个参数传递个 java。java 把 Main 这个类名拿出来，并且运行这个类，后面的参数 `1 2 3` 当做这个类的参数，传递给这个类的 main 方法。
@@ -82,10 +82,10 @@ public class Main {
 ```
 我们先使用 `export zzf=helo` 给当前环境添加环境变量 zzf，值为 hello，然后运行。
 
-![image.png](https://picture.wszzf.top/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/f9e53a89-e89f-4f30-ae14-bf89b7712e10.png)
+![image.png](https://image.felix.garden/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/f9e53a89-e89f-4f30-ae14-bf89b7712e10.png)
 可以发现系统属性 zzf 并没有，打印为 null。而由于 jvm 存在系统属性 java.version，所以正确打印出版本号。要传入系统属性给 jvm 我们需要使用 **-D** 参数，如图所示。
 
-![image.png](https://picture.wszzf.top/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/38903da7-6c08-4b00-bbe3-39cc1fb23f9a.png)
+![image.png](https://image.felix.garden/image/picture/Java%E4%B8%8E%E5%91%BD%E4%BB%A4%E8%A1%8C/38903da7-6c08-4b00-bbe3-39cc1fb23f9a.png)
 
 
 ### java 代码中的包

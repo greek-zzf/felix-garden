@@ -10,7 +10,7 @@ description: >-
   session。这是一个非常糟糕的主意，我将在这篇文章中解释原因。
 category: 国外翻译文章
 cover: >-
-  https://picture.wszzf.top/image/picture/%E5%81%9C%E6%AD%A2%E4%BD%BF%E7%94%A8JWT%E4%BD%9C%E4%B8%BASession/cover.png
+  https://image.felix.garden/image/picture/%E5%81%9C%E6%AD%A2%E4%BD%BF%E7%94%A8JWT%E4%BD%9C%E4%B8%BASession/cover.png
 ---
 > 翻译自国外的文章
 

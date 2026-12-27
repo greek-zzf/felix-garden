@@ -9,7 +9,7 @@ description: >-
   clone、finalize 方法。限于作者实力，很少用到这两个方法，即使看过原书也是一知半解，因此不敢用来「忽悠」别人。因此，这篇文章只对
   equals、toStri
 cover: >-
-  https://picture.wszzf.top/image/picture/Effective%20Java-Object%E9%80%9A%E7%94%A8%E6%96%B9%E6%B3%95/cover.png
+  https://image.felix.garden/image/picture/Effective%20Java-Object%E9%80%9A%E7%94%A8%E6%96%B9%E6%B3%95/cover.png
 ---
 在日常 coding 中，我们会经常使用或者覆盖 Object 对象中的方法，如：equals、toString、hashcode 等。除此之外，还有 clone、finalize 方法。限于作者实力，很少用到这两个方法，即使看过原书也是一知半解，因此不敢用来「忽悠」别人。因此，这篇文章只对 equals、toString、hashCode、compareTo（该方法并非 Object 的方法）进行讲解。
 

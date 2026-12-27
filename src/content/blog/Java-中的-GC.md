@@ -10,7 +10,7 @@ description: >-
   对象操作，如果没有人去管理这些对象，没有把这些对象占有内存及时释放掉，内存很快就会满。因此，在程序运行过程中，需要及时寻找和处理「 死去」的对象。这个「
   死去」的对象就是垃圾，而寻找和处理垃圾的过程就叫做 GC。
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/Java%E4%B8%AD%E7%9A%84GC/cover.png'
+cover: 'https://image.felix.garden/image/picture/Java%E4%B8%AD%E7%9A%84GC/cover.png'
 ---
 人在日常活动中不可避免会产生垃圾，程序也是如此。在方法中 new 一个对象，每次调用该方法都会进行 new 对象操作，如果没有人去管理这些对象，没有把这些对象占有内存及时释放掉，内存很快就会满。因此，在程序运行过程中，需要及时寻找和处理「 死去」的对象。这个「 死去」的对象就是**垃圾**，而寻找和处理垃圾的过程就叫做 **GC**。
 
@@ -47,7 +47,7 @@ GC 全称 “Garbage Collection” 即垃圾收集。不同的语言对于 GC �
 
 如图所示，小圆圈代表对象，箭头代表引用关系，数字代表对象被引用的次数。可以看到蓝色的对象都是处于「 活跃」状态的，而灰色的对象要么没有被引用，要么引用它的对象没有被引用，这些对象就是程序需要回收的垃圾。
 
-![GC-in-Java-01.PNG](https://picture.wszzf.top/image/picture/Java%E4%B8%AD%E7%9A%84GC/2069ac04-c401-4330-bb40-6fda0dea5fcb.png)
+![GC-in-Java-01.PNG](https://image.felix.garden/image/picture/Java%E4%B8%AD%E7%9A%84GC/2069ac04-c401-4330-bb40-6fda0dea5fcb.png)
 
 这一切看似完美无缺，实则存在一个巨大问题：对象间的循环引用。
 
@@ -66,7 +66,7 @@ Java 就是通过`可达性分析`算法来进行内存管理的。
 
 如图所示：灰色的对象就是 GC Roots 访问不到的对象，这些对象就是垃圾。图中也可以看到对象循环引用的问题的，在这里也已经不复存在，都会被当做垃圾。
 
-![GC-in-Java-02.PNG](https://picture.wszzf.top/image/picture/Java%E4%B8%AD%E7%9A%84GC/09db1a69-e11e-4a4b-9bdd-43946cb355a5.png)
+![GC-in-Java-02.PNG](https://image.felix.garden/image/picture/Java%E4%B8%AD%E7%9A%84GC/09db1a69-e11e-4a4b-9bdd-43946cb355a5.png)
 
 大扫除的例子，我们知道「 家庭成员」是 GC Roots，在 Java 技术体系中常见的 GC Roots 包括以下几种：
 
@@ -101,7 +101,7 @@ Java 就是通过`可达性分析`算法来进行内存管理的。
 
 使用可达性分析找到「未被引用」的对象并不会立即将内存释放，而是给这些对象进行`标记` ，当对象被**标记两次**后才会进行回收。
 
-![image.png](https://picture.wszzf.top/image/picture/Java%E4%B8%AD%E7%9A%84GC/8939c679-8d1a-4d66-8bd4-910e8e25d6bd.png)
+![image.png](https://image.felix.garden/image/picture/Java%E4%B8%AD%E7%9A%84GC/8939c679-8d1a-4d66-8bd4-910e8e25d6bd.png)
 
 
 当对象第一次标记之后，随后会进行一次筛选，筛选的依据是：**对象是否有必要执行 finalize() 方法？**
@@ -110,11 +110,11 @@ Java 就是通过`可达性分析`算法来进行内存管理的。
 
 对象被判定为「没有必要执行」，则直接进行回收。否则，会把对象放入到一个名为 `F-Queue` 的队列中，并在稍后由一条由虚拟机自动建立的、低调度优先级的 Finalizer 线程去执行它们的 finalize() 方法。流程如下：
 
-![image.png](https://picture.wszzf.top/image/picture/Java%E4%B8%AD%E7%9A%84GC/f74a1943-9e8f-440b-b097-b3eb7995cd64.png)
+![image.png](https://image.felix.garden/image/picture/Java%E4%B8%AD%E7%9A%84GC/f74a1943-9e8f-440b-b097-b3eb7995cd64.png)
 
 对象的 finalize() 方法执行，GC 对 `F-Queue` 中的对象进行第二次标记。如果 finalize() 方法执行之后，对象重新回到了 GC Roots 的引用链上，则把它移出队列。否则，被 GC 回收。
 
-![image.png](https://picture.wszzf.top/image/picture/Java%E4%B8%AD%E7%9A%84GC/41e3ebdc-ac30-40a3-9783-9bdd08b958f7.png)
+![image.png](https://image.felix.garden/image/picture/Java%E4%B8%AD%E7%9A%84GC/41e3ebdc-ac30-40a3-9783-9bdd08b958f7.png)
 
 这个时候你可能就有问题了：那我在对象的 finalize() 方法中，编写代码使得当前对象重新回到 GC Roots 引用链上，这个对象岂不是永远不会被 GC 回收？
 

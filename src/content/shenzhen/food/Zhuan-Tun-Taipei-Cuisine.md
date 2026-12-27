@@ -28,4 +28,4 @@ The accompanying "**Fresh Lemon Winter Melon Drink**" tasted average; not recomm
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202409282332531.jpeg)
+![](https://image.felix.garden/image/202409282332531.jpeg)

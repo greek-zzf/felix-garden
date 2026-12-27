@@ -93,13 +93,13 @@ git push origin master
 
 推送成功后，远程仓库的目录结构应与下图类似
 
-![](https://picture.wszzf.top/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/directory-tree.png)
+![](https://image.felix.garden/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/directory-tree.png)
 
 ## 使用 pages 服务
 
 Gitee 和 GitHub 都提供了 `pages` 服务，`pages` 服务简单来说，就是让你的 html 文件能被其他人访问，这样就达到了博客共享的目的。
 
-![ceui](https://picture.wszzf.top/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/flowsheet.png)
+![ceui](https://image.felix.garden/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/flowsheet.png)
 
 这个一整套流程就是：编写博客（markdown），使用 `hexo generate` 将 md 文件编译成 html 文件，使用 git 命令将文件推送到远程仓库，配置好 pages 服务即可。当然，pages 只需配置一次即可。
 
@@ -107,7 +107,7 @@ Gitee 和 GitHub 都提供了 `pages` 服务，`pages` 服务简单来说，就�
 
 进入到刚建的仓库，按照如下步骤配置 `pages`服务。
 
-![github-pages-step](https://picture.wszzf.top/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/github-pages-step.png)
+![github-pages-step](https://image.felix.garden/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/github-pages-step.png)
 
 这里告诉了 Github 要从哪个分支，哪个目录部署 pages 服务。如果你使用的是 Gitee Pages，原理也是一样的。pages 服务会去找 `index.html` 作为站点的入口文件。
 
@@ -133,7 +133,7 @@ hexo 提供了大量的第三方主题，可以使用主题来美化博客。这
 
 例如 `fluid` 的官方文档说明如下
 
-![fluid](https://picture.wszzf.top/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/fluid-theme.png)
+![fluid](https://image.felix.garden/image/picture/Hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/fluid-theme.png)
 
 将主题解压到 `blog/themes` 后，重命名为 `fluid`，然后修改 `blog/_config.yml` 文件，把 `theme` 字段替换为 `fluid`，语言也可以设置成中文。
 

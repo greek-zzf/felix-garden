@@ -6,7 +6,7 @@ tags:
 description: 项目地址：链接
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java%E8%8E%B7%E5%8F%96GitHubPR%E4%BF%A1%E6%81%AF/cover.png
+  https://image.felix.garden/image/picture/Java%E8%8E%B7%E5%8F%96GitHubPR%E4%BF%A1%E6%81%AF/cover.png
 ---
 项目地址：[链接](https://github.com/greek-zzf/get-github-pr)
 
@@ -23,7 +23,7 @@ cover: >-
 
 访问 Github API [文档](https://docs.github.com/cn/rest/reference/pulls)，找到 List pull requests 该项，根据 API 说明，应当使用 GET 方法，路径中还需要带上 owner 和 repo 参数，还需要设置 request header 中的 accept 为 `appliccation/vnd.github.v3+json`，这样就建立了一个正确的请求
 
-![image.png](https://picture.wszzf.top/image/picture/Java%25E8%258E%25B7%25E5%258F%2596GitHubPR%25E4%25BF%25A1%25E6%2581%25AF/5857265f-3856-46c9-ba85-2a75f935b4a1.png)
+![image.png](https://image.felix.garden/image/picture/Java%25E8%258E%25B7%25E5%258F%2596GitHubPR%25E4%25BF%25A1%25E6%2581%25AF/5857265f-3856-46c9-ba85-2a75f935b4a1.png)
 
 ### 编写代码
 

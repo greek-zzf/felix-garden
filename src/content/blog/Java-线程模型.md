@@ -8,7 +8,7 @@ description: >-
   在早期的虚拟机上也使用过用户线程实现，但目前的主流 Java 虚拟机线程模型普遍都使用操作系统原生模型实现。HotSpot 就是将一个 Java
   线程映射到一个操作系统原生线程，接下来讲解都是基
 cover: >-
-  https://picture.wszzf.top/image/picture/Java%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B/cover.png
+  https://image.felix.garden/image/picture/Java%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B/cover.png
 ---
 ### Java 线程
 

@@ -5,7 +5,7 @@ tags:
   - AI
 description: 国外的一些 AI 聊天产品，无一例外访问都需要一些手段，使用成本较高。
 category: AI
-cover: 'https://picture.wszzf.top/image/202309151208702.jpg'
+cover: 'https://image.felix.garden/image/202309151208702.jpg'
 ---
 ## 获得工具
 

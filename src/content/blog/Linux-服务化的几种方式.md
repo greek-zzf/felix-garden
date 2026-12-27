@@ -6,7 +6,7 @@ tags:
 description: 使用 nohub 命令，例如运行一个 java 项目
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Linux%E6%9C%8D%E5%8A%A1%E5%8C%96%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E5%BC%8F/cover.png
+  https://image.felix.garden/image/picture/Linux%E6%9C%8D%E5%8A%A1%E5%8C%96%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E5%BC%8F/cover.png
 ---
 ## nohup
 

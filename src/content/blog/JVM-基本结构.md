@@ -7,7 +7,7 @@ tags:
 description: 谈起 JVM 第一印象就是「八股」，毕竟正经人谁学 JVM 啊。当我深入学习，了解了相关原理后，真令人大呼过瘾。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/cover.png
+  https://image.felix.garden/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/cover.png
 ---
 谈起 JVM 第一印象就是「八股」，毕竟正经人谁学 JVM 啊。当我深入学习，了解了相关原理后，真令人大呼过瘾。
 
@@ -21,7 +21,7 @@ JVM 全称是 **Java virtual machine** 即 Java 虚拟机。JVM 是抽象（虚�
 JVM 存在的意义就是抹平所有平台和操作系统的鸿沟。它就像是一个在不同平台提供的翻译官，当用英语和它对话时，他翻译成自己「国家」的语言并执行。这就是为什么在 Windows 下编写好的代码能够在 Linux 等其他系统运行的原因。
 
 代码编译执行过程如图
-![jvm_1.png](https://picture.wszzf.top/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/4ff19c89-d87f-4273-bfe4-3c47e3a8f1ad.png)
+![jvm_1.png](https://image.felix.garden/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/4ff19c89-d87f-4273-bfe4-3c47e3a8f1ad.png)
 程序员使用像 Java，Kotlin，Scala ，Groovy 等高级语言进行编码，编译成 JVM 能识别的语言。JVM 识别并进行「二次编译操作」，将它翻译成对应的平台语言。
 
 日常编码所做的仅仅只是用高级语言编写一份「说明书」，说明书如何编译成中间语言，这就是高级语言编译器做的事了，当然也可以自己去实现一个编译器，嗯。。至少我目前没有这个能力。
@@ -48,7 +48,7 @@ Java 虚拟机规范 Java Virtual Machine Specifiction，定义了字节码如�
    obj = new Object();
 ```
 
-![jvm_heap.png](https://picture.wszzf.top/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/1540f816-9a4c-4b1f-af66-0a4c6b917b3c.png)
+![jvm_heap.png](https://image.felix.garden/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/1540f816-9a4c-4b1f-af66-0a4c6b917b3c.png)
 首先堆内存中创建了一个对象（假设对象地址为 100），然后将该对象的地址赋值给 obj 变量，可以想象有一条线将 obj 和 对象 100 连接起来。
 
 接着，堆内存中又创建了一个变量 101，然后将该对象地址赋值给 obj，此时 obj 和对象 101 连接起来了。这就是堆所做的一切。
@@ -82,7 +82,7 @@ Java 虚拟机规范 Java Virtual Machine Specifiction，定义了字节码如�
 
 在我的调试器中表现形式如下：
 
-![method_stack.PNG](https://picture.wszzf.top/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/9c51eaa9-3ce2-4d47-9a40-b38be9fba7aa.png)
+![method_stack.PNG](https://image.felix.garden/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/9c51eaa9-3ce2-4d47-9a40-b38be9fba7aa.png)
 
 从 main 方法到 b 方法，中间一系列调用都称作**「栈」**或**「方法栈」**，其中每一次方法调用称作**「栈帧」**，如图中的 main，a，b。
 
@@ -92,7 +92,7 @@ Java 虚拟机规范 Java Virtual Machine Specifiction，定义了字节码如�
 
 接着执行 main 方法，执行到最后需要调用 **a** 方法，因此将栈帧 a 放入方法栈中。接着 a 中又调用 b 方法，以此类推。现在，方法栈中已经有 3 个栈帧了，方法调用已经结束了。于是从栈顶开始，将方法的执行结果依次返回，b 方法中无返回值，因此执行完打印语句，b 栈帧就销毁了。以此类推到 a 方法，最后到 main，这就是上述代码玩完整的执行过程，流程如图：
 
-![method_stack_invoke.png](https://picture.wszzf.top/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/41370100-58dc-4f78-bdde-b88dd7483c77.png)
+![method_stack_invoke.png](https://image.felix.garden/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/41370100-58dc-4f78-bdde-b88dd7483c77.png)
 
 了解了方法调用的基本流程，这里有几个疑问：
 
@@ -142,7 +142,7 @@ a 方法中打印的结果为 0，按照正常的思维去理解的话，i 的�
 a 方法中初始化了一个变量 obj，并把它当作参数传递给 b 方法，b 方法中创建一个新的对象，并把该对象地址赋值给参数 obj。整个过程就是这样，此时 a 中的 obj 对象和 b 中的 obj 是什么关系？他们是同一个对象吗？b 中的对象改变了，会影响到 a 吗？
 
 有过编程经验的应该都知道，答案是否定的。
-![stack_argument.png](https://picture.wszzf.top/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/42e48b45-6083-49b6-ae87-95fe66c76114.png)
+![stack_argument.png](https://image.felix.garden/image/picture/JVM%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84/42e48b45-6083-49b6-ae87-95fe66c76114.png)
 如图所示，a 中 obj 变量指向 Object 10087，把 obj 当作参数给 b 方法时，他会直接复制 obj 所指向的对象地址，即 b 方法刚开始也指向 10087 对象。之后创建了一个新对象地址为 10086，并把地址重新赋值给了 obj，因此 b 中的 obj 指向的是 10086，而 a 指向的是 10087，两者操作的都不是同一个对象，因此也不会相互影响。
 
 

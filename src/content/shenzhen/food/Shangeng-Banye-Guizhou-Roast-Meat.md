@@ -36,14 +36,14 @@ I've had [Guizhou Sour Soup](/shenzhen/food/Gui-Phoenix-Guizhou-Cuisine/#%5E8771
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202411281549947.jpeg)
+![](https://image.felix.garden/image/202411281549947.jpeg)
 
-![](https://picture.wszzf.top/image/202411281549970.jpeg)
+![](https://image.felix.garden/image/202411281549970.jpeg)
 
-![](https://picture.wszzf.top/image/202411281549981.jpeg)
+![](https://image.felix.garden/image/202411281549981.jpeg)
 
-![](https://picture.wszzf.top/image/202411281549992.jpeg)
+![](https://image.felix.garden/image/202411281549992.jpeg)
 
-![](https://picture.wszzf.top/image/202411281549004.jpeg)
+![](https://image.felix.garden/image/202411281549004.jpeg)
 
-![](https://picture.wszzf.top/image/202411281549015.jpeg)
+![](https://image.felix.garden/image/202411281549015.jpeg)

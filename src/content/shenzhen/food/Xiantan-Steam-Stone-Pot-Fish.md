@@ -32,16 +32,16 @@ Overall experience was good. Average cost around 120 RMB. Very worth trying agai
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202410021525671.jpeg)
+![](https://image.felix.garden/image/202410021525671.jpeg)
 
-![](https://picture.wszzf.top/image/202410021525681.jpeg)
+![](https://image.felix.garden/image/202410021525681.jpeg)
 
-![](https://picture.wszzf.top/image/202410021525594.jpeg)
+![](https://image.felix.garden/image/202410021525594.jpeg)
 
-![](https://picture.wszzf.top/image/202410021525697.jpeg)
+![](https://image.felix.garden/image/202410021525697.jpeg)
 
-![](https://picture.wszzf.top/image/202410021525714.jpeg)
+![](https://image.felix.garden/image/202410021525714.jpeg)
 
-![](https://picture.wszzf.top/image/202410021525723.jpeg)
+![](https://image.felix.garden/image/202410021525723.jpeg)
 
-![](https://picture.wszzf.top/image/202410021824562.jpeg)
+![](https://image.felix.garden/image/202410021824562.jpeg)

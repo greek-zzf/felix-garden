@@ -6,7 +6,7 @@ tags:
 description: 简介：Java 编写的最广泛使用的开源持续集成工具，非常易用，广泛的第三方插件支持，以及分布式构建。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/cover.png
+  https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/cover.png
 ---
 简介：Java 编写的最广泛使用的开源持续集成工具，非常易用，广泛的第三方插件支持，以及分布式构建。
 
@@ -131,42 +131,42 @@ step5: docker run --name jenkins-blueocean --rm --detach \
 
 1.  填写创建的 Job 信息 
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/24e982a6-9b83-4233-99f0-15c083663bb5.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/24e982a6-9b83-4233-99f0-15c083663bb5.png)
 
 2.  选择 Git 作为代码管理工具，配置对应的仓库地址。如果是私密仓库，需要填写对应的账号密码。这里使用了 ssh 方式，并提前配置好了私钥信息。 
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/0c9f33b3-b50e-45dd-b984-8fdd5c4a1ea9.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/0c9f33b3-b50e-45dd-b984-8fdd5c4a1ea9.png)
 
 3.  选择一个构建方式，这里我们选择 SCM，填写一个每 10 分钟轮询一次的 corn 表达式。 
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/415593ca-72bb-4786-a3c5-14271c5d15ac.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/415593ca-72bb-4786-a3c5-14271c5d15ac.png)
 
 4.  构建的时候选择 `Execute shell` 并在文本框中填写要执行的脚本信息，这里我们填写 `mvn clean package`，该命令会执行清理、测试、打包操作，在 target 目录下生成 jar 包。 
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/3fea80cf-d62d-4d27-a028-4bae6b70c59a.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/3fea80cf-d62d-4d27-a028-4bae6b70c59a.png)
 
 5.  保存任务，回到页面。等待 10 分钟或者手动点击立即构建，即可开始构建。 控制台最终打印了文件夹下所有项目版本信息。
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/b452178d-9bdd-4873-98f7-663fd62ef8bf.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/b452178d-9bdd-4873-98f7-663fd62ef8bf.png)
 
 
 ### 创建部署任务
 
 1. 创建 deploy 任务，在页面中填写描述，并勾选 `This project is parameterized`，选择 String 参数，这里定义一个变量 version。
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/5f0e1221-1b21-4ac1-a991-19753f4085ca.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/5f0e1221-1b21-4ac1-a991-19753f4085ca.png)
 
 2. 由于部署任务和打包任务是分开，此处无需在使用 Git 去拉取代码，也无需定义构建触发器，直接手动构建即可。
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/8489f466-cf27-4f07-b07a-304f8b42769b.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/8489f466-cf27-4f07-b07a-304f8b42769b.png)
 
 3. build 环节还是去执行一个 shell，这里我们配置一个 java 程序启动命令 `java -Dserver.port=5000 -jar  /c/Users/Administrator/Desktop/jenkins/${version}.jar`指定 5000 端口，并且根据输入的版本号，去执行对应的 jar 包。
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/5f823c65-51d5-4936-b226-d635fc86e3c3.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/5f823c65-51d5-4936-b226-d635fc86e3c3.png)
 
 4. 根据上个任务构建的输出，我们执行部署任务的构建。Jenkins 会弹出提示，此时输入对应的项目版本号，点击开始构建，等待构建完成项目就启动成功了。
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/b651a7f8-0267-42c9-861b-4ea128b5f596.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/b651a7f8-0267-42c9-861b-4ea128b5f596.png)
 
 ## 使用 Jenkinsfile 创建 Job
 
@@ -176,7 +176,7 @@ Jenkinsfile 就是来解决这个问题的，他将 Job 的配置信息用脚本
 
 ### 
 整个流程如图：
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/70124ec6-6334-457c-9f47-4341127d490c.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/70124ec6-6334-457c-9f47-4341127d490c.png)
 
 **创建流程**：
 
@@ -284,14 +284,14 @@ pipeline {
 ### 在 Jenkins 创建多分支流水线任务
 
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/b439354a-e1a4-47f4-9bf4-06975e7d8c98.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/b439354a-e1a4-47f4-9bf4-06975e7d8c98.png)
 
 然后只需要配置仓库地址就好了，由于 GitHub 抽风，所以使用 Gitee 仓库地址。
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/4047e5a2-911f-4a91-9380-55c45988a209.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/4047e5a2-911f-4a91-9380-55c45988a209.png)
 创建完流水线任务，他会自动扫描仓库上的所有分支，并读取 Jenkinsfile 文件，执行命令。
 
 
 ### 选择版本部署
 
-![image.png](https://picture.wszzf.top/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/3368c931-7653-4f8a-bc9e-df43d04ee7fc.png)
+![image.png](https://image.felix.garden/image/picture/Jenkins%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2/3368c931-7653-4f8a-bc9e-df43d04ee7fc.png)
 当流水线分支创建完成之后，deploy 分支会等待我们选择版本，选择需要部署的版本，deploy 即可完成部署。

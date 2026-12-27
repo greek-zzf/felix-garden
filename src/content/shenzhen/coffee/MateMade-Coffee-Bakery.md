@@ -19,14 +19,14 @@ The coffee shop is located by the roadside with average decoration and mostly sm
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202409230107787.jpeg)
+![](https://image.felix.garden/image/202409230107787.jpeg)
 
-![](https://picture.wszzf.top/image/202409230107801.jpeg)
+![](https://image.felix.garden/image/202409230107801.jpeg)
 
-![](https://picture.wszzf.top/image/202409230107817.jpeg)
+![](https://image.felix.garden/image/202409230107817.jpeg)
 
-![](https://picture.wszzf.top/image/202409230107827.jpeg)
+![](https://image.felix.garden/image/202409230107827.jpeg)
 
-![](https://picture.wszzf.top/image/202409230107845.jpeg)
+![](https://image.felix.garden/image/202409230107845.jpeg)
 
-![](https://picture.wszzf.top/image/202409230107862.jpeg)
+![](https://image.felix.garden/image/202409230107862.jpeg)

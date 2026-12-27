@@ -9,7 +9,7 @@ description: >-
   背答案」，并没有把它的底层逻辑讲清楚，只要问题一经变通，也就无从下手不知所措。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/cover.png
+  https://image.felix.garden/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/cover.png
 ---
 ## 简介
 
@@ -232,7 +232,7 @@ public class UserController{
 
 `/register` 请求的流程如下：
 
-![aop.png](https://picture.wszzf.top/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/01acb810-c014-487d-9a72-7a6111fd0920.png)
+![aop.png](https://image.felix.garden/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/01acb810-c014-487d-9a72-7a6111fd0920.png)
 
 可以看到，`Controller`  实际上是调用 `UserServiceProxy` 的 `registerUser` 方法，然后在代理方法中操控事务，并调用真正的 `UserService` 的 `registerUser`。
 
@@ -288,7 +288,7 @@ public class test(){
 
 可以看到，`a` 调用 `b` 的时候，并没有先经过代理类，而是直接在 `UserService` 中执行了，所以 `b` 的事务不会生效。
 
-![question_1.png](https://picture.wszzf.top/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/9559d6ef-b67e-49b3-b2a3-6ed40d97aa6d.png)
+![question_1.png](https://image.felix.garden/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/9559d6ef-b67e-49b3-b2a3-6ed40d97aa6d.png)
 
 
 #### 为什么注入自己就能解决相互调用问题？
@@ -321,5 +321,5 @@ public class test(){
 
 还记得上面说的依赖注入吗，这里注入自己，实际上注入的是 `UserService` 的代理类。因此在执行 `userService.b()` 这段代码时，会调用代理类的 `b` 方法，所以 `b` 的事务生效。
 
-![question_2.png](https://picture.wszzf.top/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/4f01d7cf-3c53-4e24-ae76-69b835d7d61b.png)
+![question_2.png](https://image.felix.garden/image/picture/Spring%E4%B8%8E%E4%BA%8B%E5%8A%A1/4f01d7cf-3c53-4e24-ae76-69b835d7d61b.png)
 

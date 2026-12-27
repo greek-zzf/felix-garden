@@ -6,7 +6,7 @@ tags:
 description: 1.I/O流是什么?
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/%E6%96%87%E4%BB%B6%E4%B8%8EIO/cover.png
+  https://image.felix.garden/image/picture/%E6%96%87%E4%BB%B6%E4%B8%8EIO/cover.png
 ---
 ## 流
 
@@ -43,9 +43,9 @@ cover: >-
 
 以下是关于字节流和字符流，以及节点流和处理流的详细分类图
 
-![](https://picture.wszzf.top/image/picture/%E6%96%87%E4%BB%B6%E4%B8%8EIO/983978b9-ae5d-4ea0-ac1b-6f502f183a77.png)
+![](https://image.felix.garden/image/picture/%E6%96%87%E4%BB%B6%E4%B8%8EIO/983978b9-ae5d-4ea0-ac1b-6f502f183a77.png)
 
-![](https://picture.wszzf.top/image/picture/%E6%96%87%E4%BB%B6%E4%B8%8EIO/22c1ab11-4426-47fc-92d4-aae5b175bba3.png)
+![](https://image.felix.garden/image/picture/%E6%96%87%E4%BB%B6%E4%B8%8EIO/22c1ab11-4426-47fc-92d4-aae5b175bba3.png)
 
 **3.关于字符流和字节流的选择**
 

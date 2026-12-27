@@ -6,7 +6,7 @@ tags:
 description: 优点：减少工作量，减少 Bug，提高效率
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java8%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/cover.png
+  https://image.felix.garden/image/picture/Java8%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/cover.png
 ---
 ## 函数式编程
 
@@ -211,7 +211,7 @@ public class Main {
 
 在 Java 中不只有 Predicate，还有很多默认的实现。像，`Consumer`是 Object->void 的映射；`Supplier`是 void->Object 的映射;`ToIntFunction` 是 Object->int 的映射，等等，如图：
 
-![](https://picture.wszzf.top/image/picture/Java8%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/8360c589-7218-40e8-9bd9-f4f03414de05.png)
+![](https://image.felix.garden/image/picture/Java8%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B/8360c589-7218-40e8-9bd9-f4f03414de05.png)
 
 我们可以根据我们得需求使用以上接口，或者自己定义我们所需的接口。
 

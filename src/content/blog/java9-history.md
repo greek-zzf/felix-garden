@@ -8,7 +8,7 @@ description: >-
   方法，于是只能将 biFunction 方法声明成 default。
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java9%E8%AF%AD%E8%A8%80%E7%89%B9%E6%80%A7/cover.png
+  https://image.felix.garden/image/picture/Java9%E8%AF%AD%E8%A8%80%E7%89%B9%E6%80%A7/cover.png
 ---
 ## 接口中允许添加私有方法
 

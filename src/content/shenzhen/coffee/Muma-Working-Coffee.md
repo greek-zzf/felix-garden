@@ -33,14 +33,14 @@ One small drawback: some tables are not high enough, making it a bit uncomfortab
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/20250213221612376.jpeg)
+![](https://image.felix.garden/image/20250213221612376.jpeg)
 
-![](https://picture.wszzf.top/image/20250213221612378.jpeg)
+![](https://image.felix.garden/image/20250213221612378.jpeg)
 
-![](https://picture.wszzf.top/image/20250213221612379.jpeg)
+![](https://image.felix.garden/image/20250213221612379.jpeg)
 
-![](https://picture.wszzf.top/image/20250213221612380.jpeg)
+![](https://image.felix.garden/image/20250213221612380.jpeg)
 
-![](https://picture.wszzf.top/image/20250213221612381.jpeg)
+![](https://image.felix.garden/image/20250213221612381.jpeg)
 
-![](https://picture.wszzf.top/image/20250213221612382.jpeg)
+![](https://image.felix.garden/image/20250213221612382.jpeg)

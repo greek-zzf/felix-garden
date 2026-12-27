@@ -29,14 +29,14 @@ The coffee ☕️ is decent. Due to the environment and location, the average pr
 
 ## 📷 Photos
 
-![](https://picture.wszzf.top/image/202410210006588.jpeg)
+![](https://image.felix.garden/image/202410210006588.jpeg)
 
-![](https://picture.wszzf.top/image/202410210006606.jpeg)
+![](https://image.felix.garden/image/202410210006606.jpeg)
 
-![](https://picture.wszzf.top/image/202410210006619.jpeg)
+![](https://image.felix.garden/image/202410210006619.jpeg)
 
-![](https://picture.wszzf.top/image/202410210006630.jpeg)
+![](https://image.felix.garden/image/202410210006630.jpeg)
 
-![](https://picture.wszzf.top/image/202410210006641.jpeg)
+![](https://image.felix.garden/image/202410210006641.jpeg)
 
-![](https://picture.wszzf.top/image/202410210006653.jpeg)
+![](https://image.felix.garden/image/202410210006653.jpeg)

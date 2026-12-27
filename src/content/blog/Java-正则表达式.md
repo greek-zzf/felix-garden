@@ -6,7 +6,7 @@ tags:
 description: 定义：用于描述文本/字符串的一组规则
 category: 博客专栏
 cover: >-
-  https://picture.wszzf.top/image/picture/Java%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/cover.png
+  https://image.felix.garden/image/picture/Java%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/cover.png
 ---
 ## 描述
 

@@ -7,12 +7,12 @@ tags:
 description: >-
   流就相当于工厂的流水线工作，传送带上是一件件产品，而传送带周围是一些工人。有的负责把挑出次品，把它放到其他另一条流水线中重新加工，有的负责根据产品颜色进行收集，等等。如下图所示。
 category: 博客专栏
-cover: 'https://picture.wszzf.top/image/picture/Stream/cover.png'
+cover: 'https://image.felix.garden/image/picture/Stream/cover.png'
 ---
 ## 什么是 Stream 流
 
 流就相当于工厂的流水线工作，传送带上是一件件产品，而传送带周围是一些工人。有的负责把挑出次品，把它放到其他另一条流水线中重新加工，有的负责根据产品颜色进行收集，等等。如下图所示。
-![image-20210424211146663.png](https://picture.wszzf.top/image/picture/Stream/446cbca4-82a6-49e7-8ceb-1ceadcbcc8a9.png)
+![image-20210424211146663.png](https://image.felix.garden/image/picture/Stream/446cbca4-82a6-49e7-8ceb-1ceadcbcc8a9.png)
 
 三个员工对传送带上的产品进行操作，老王负责收集把黄色产品挑出，老周负责把产品按先后排序，而老赵负责把残次品挑拣出来，拆开零件放到新的床送带中，继续加工。传送带的终点就是篮子，产品都流向篮子里面。
 
