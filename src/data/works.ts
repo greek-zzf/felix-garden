@@ -64,4 +64,12 @@ export const WORKS: WorkItem[] = [
     category: 'CRAFT TOOL',
     note: '面向串珠与织珠创作者的在线图纸编辑器与制作伴侣，支持多种针法、图片转图纸、自动统计珠子用量与行进度追踪。',
   },
+  {
+    id: 'article-sender',
+    name: 'Article Sender',
+    domain: 'ARTICLE-SENDER.FELIX.GARDEN',
+    url: 'https://article-sender.felix.garden',
+    category: 'CREATOR TOOL',
+    note: 'AI 内容主题排版预览与微信公众号草稿分发服务：支持多套公众号主题预览、私密链接 24 小时自动清理，并通过本机 Chrome 插件仅写入草稿箱。',
+  },
 ];

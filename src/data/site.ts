@@ -15,7 +15,7 @@ export const SITE = {
     location: 'Shenzhen, China',
     url: 'https://felix.garden/about/',
     description:
-      '前五年 Java 后端工程师，现居深圳的全职独立开发者、AI 工具创造者与写作者，维护 7 个独立线上产品与 Obsidian 数字花园。',
+      '前五年 Java 后端工程师，现居深圳的全职独立开发者、AI 工具创造者与写作者，维护 8 个独立线上产品与 Obsidian 数字花园。',
     knowsAbout: [
       '独立开发',
       'AI Agent 工作流',
