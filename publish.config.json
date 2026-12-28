@@ -15,6 +15,12 @@
       "routeBase": "/blog"
     },
     {
+      "id": "cards",
+      "label": "贴图",
+      "source": "SocialCard",
+      "routeBase": "/cards"
+    },
+    {
       "id": "shenzhen",
       "label": "深圳",
       "source": "🌆 Shenzhen",

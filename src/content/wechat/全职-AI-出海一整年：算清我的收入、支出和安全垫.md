@@ -7,7 +7,7 @@ tags:
   - 年度复盘
 description: 哈喽，我是 Felix。
 ---
-![摊开的手绘账本，左页冷清只有一枚金币，右页画着大的砖红账块和小的墨绿账块，旁边斜放着一支笔](/media/images/year-review-20261227/01-cover-gzh-235.png)
+![摊开的手绘账本，左页冷清只有一枚金币，右页画着大的砖红账块和小的墨绿账块，旁边斜放着一支笔](/media/images/articles/year-review-20261227/01-cover-gzh-235.png)
 
 哈喽，我是 Felix。
 
@@ -25,7 +25,7 @@ description: 哈喽，我是 Felix。
 
 之前有追更的朋友可能会问，Songless 那个 App 的付费后来怎么样了。8 月我写过当时下载 1.6w 多，内购收入还是 0，准备上线测试。后来确实破 0 了，只是很少。破 0 那一刻还是很开心的，起码验证了这条路是能赚钱的。只是真把曲线拉出来看，远没有大家想象的那种「一接付费就起飞」。
 
-![全年收入记分卡：总收入不到上班一半，偶尔出单的产品 1 到 2 个，Songless App 内购破 0 但很少](/media/images/year-review-20261227/02-income-scorecard.png)
+![全年收入记分卡：总收入不到上班一半，偶尔出单的产品 1 到 2 个，Songless App 内购破 0 但很少](/media/images/articles/year-review-20261227/02-income-scorecard.png)
 
 
 ## 支出账：基建没花多少，大头全在 AI 订阅
@@ -43,7 +43,7 @@ description: 哈喽，我是 Felix。
 
 粗算一下，光是干活的工具和基建，这一年就出去了差不多 1w 块，而且这还没算深圳的生活开销。
 
-![全年工具和基建约 1w 元拆解图：AI 订阅 7000 元左右占大头，域名和基建 3000 元左右占小头](/media/images/year-review-20261227/03-cost-breakdown.png)
+![全年工具和基建约 1w 元拆解图：AI 订阅 7000 元左右占大头，域名和基建 3000 元左右占小头](/media/images/articles/year-review-20261227/03-cost-breakdown.png)
 
 这里头有两个挺有意思的反差，老读者可能会看笑。
 
@@ -81,7 +81,7 @@ description: 哈喽，我是 Felix。
 
 我自己也吃过这个税，所以现在能觉察到的时候，就尽量让自己慢一点。
 
-![恐惧税因果流程图：全职吃存款、心态先崩、被恐惧推着走、用忙逃避恐惧](/media/images/year-review-20261227/04-fear-tax-flow.png)
+![恐惧税因果流程图：全职吃存款、心态先崩、被恐惧推着走、用忙逃避恐惧](/media/images/articles/year-review-20261227/04-fear-tax-flow.png)
 
 ## 知道是这个局面，我还是会出来
 

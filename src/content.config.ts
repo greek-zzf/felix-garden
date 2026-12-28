@@ -12,6 +12,17 @@ const articleSchema = z.object({
   cover: z.string().optional(),
 });
 
+const cardSchema = articleSchema.extend({
+  channels: z.array(z.string()).default([]),
+  quote: z.string().optional(),
+  related: z
+    .object({
+      title: z.string(),
+      url: z.string(),
+    })
+    .optional(),
+});
+
 const keepExactId = ({ entry }: { entry: string }) => entry.replace(/\.md$/i, '');
 
 export const collections = {
@@ -22,6 +33,10 @@ export const collections = {
   blog: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/blog', generateId: keepExactId }),
     schema: articleSchema,
+  }),
+  cards: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/cards', generateId: keepExactId }),
+    schema: cardSchema,
   }),
   shenzhen: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/shenzhen', generateId: keepExactId }),

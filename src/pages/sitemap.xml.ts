@@ -16,9 +16,10 @@ function formatDate(d: Date): string {
 }
 
 export const GET: APIRoute = async () => {
-  const [wechat, blog, shenzhen] = await Promise.all([
+  const [wechat, blog, cards, shenzhen] = await Promise.all([
     getCollection('wechat'),
     getCollection('blog'),
+    getCollection('cards'),
     getCollection('shenzhen'),
   ]);
 
@@ -27,13 +28,14 @@ export const GET: APIRoute = async () => {
     return timestamps.length > 0 ? new Date(Math.max(...timestamps)) : new Date();
   };
 
-  const allLatest = latestDate([...wechat, ...blog, ...shenzhen]);
+  const allLatest = latestDate([...wechat, ...blog, ...cards, ...shenzhen]);
 
   const urls: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
     { loc: toAbsoluteUrl('/'), lastmod: formatDate(allLatest), changefreq: 'weekly', priority: '1.0' },
     { loc: toAbsoluteUrl('/works/'), lastmod: formatDate(allLatest), changefreq: 'monthly', priority: '0.9' },
     { loc: toAbsoluteUrl('/wechat/'), lastmod: formatDate(latestDate(wechat)), changefreq: 'weekly', priority: '0.9' },
     { loc: toAbsoluteUrl('/blog/'), lastmod: formatDate(latestDate(blog)), changefreq: 'monthly', priority: '0.8' },
+    { loc: toAbsoluteUrl('/cards/'), lastmod: formatDate(latestDate(cards.length > 0 ? cards : [...wechat, ...blog])), changefreq: 'weekly', priority: '0.8' },
     { loc: toAbsoluteUrl('/shenzhen/'), lastmod: formatDate(latestDate(shenzhen)), changefreq: 'monthly', priority: '0.8' },
     { loc: toAbsoluteUrl('/about/'), lastmod: formatDate(allLatest), changefreq: 'monthly', priority: '0.8' },
   ];
@@ -52,6 +54,15 @@ export const GET: APIRoute = async () => {
       loc: toAbsoluteUrl(`/blog/${post.id}/`),
       lastmod: formatDate(post.data.updated ?? post.data.date),
       changefreq: 'yearly',
+      priority: '0.7',
+    });
+  }
+
+  for (const card of cards) {
+    urls.push({
+      loc: toAbsoluteUrl(`/cards/${card.id}/`),
+      lastmod: formatDate(card.data.updated ?? card.data.date),
+      changefreq: 'monthly',
       priority: '0.7',
     });
   }

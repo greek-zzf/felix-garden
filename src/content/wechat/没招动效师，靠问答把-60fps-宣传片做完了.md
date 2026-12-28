@@ -1,11 +1,11 @@
 ---
 title: 没招动效师，靠问答把 60fps 宣传片做完了
-date: '2026-08-25'
+date: '2026-12-28'
 tags: []
 description: 最近在准备 Songless（我的猜歌 iOS App）的 App Store 审核与上线预热。
-cover: /media/images/hyperframes-skill-60fps/01-cover.png
+cover: /media/images/articles/ai-overseas-20261226/01-cover.png
 ---
-![01-cover](/media/images/hyperframes-skill-60fps/01-cover.png)
+![01-cover](/media/images/articles/hyperframes-skill-60fps/01-cover.png)
 
 > 先说结论：告别不可控的文生视频（Sora/Runway）和繁重的 AE。HeyGen 开源的 HyperFrames 官方直接提供了 `/product-launch-video` 等开箱即用的 AI Skill，你甚至不需要懂一行前端代码，回答 AI 的几个问题，它就能自动生成分镜、写好代码并渲染出 4K 宣传片。
 
@@ -49,7 +49,7 @@ HyperFrames + 官方 Skill 逻辑（Deterministic）：
 
 因为底层是纯代码，所以文字绝对高清锐利、UI 绝对 1:1 还原，并且想改哪一秒的文案，直接改对应的一行代码重新渲染就行，十几秒出片。
 
-![02-compare](/media/images/hyperframes-skill-60fps/02-compare.png)
+![02-compare](/media/images/articles/hyperframes-skill-60fps/02-compare.png)
 
 ---
 
@@ -86,7 +86,7 @@ HyperFrames 最聪明的地方，在于它没有让用户去手动从 0 敲 HTML
 ### Step 2：回答 AI 的 3 个确认问题
 Skill 启动后，会自动进入简短的意图对齐流程，AI 问了我 3 个问题：
 
-![03-questions](/media/images/hyperframes-skill-60fps/03-questions.png)
+![03-questions](/media/images/articles/hyperframes-skill-60fps/03-questions.png)
 1. **产品核心卖点是什么？**
    *我：“极简音乐猜歌，听前奏猜歌名，给音乐爱好者玩的。”*
 2. **期望的视觉风格与配色？**
@@ -98,7 +98,7 @@ Skill 启动后，会自动进入简短的意图对齐流程，AI 问了我 3 �
 
 回答完这几个问题后，我就没再管了。AI 在后台自动完成了以下流水线：
 
-![04-pipeline](/media/images/hyperframes-skill-60fps/04-pipeline.png)
+![04-pipeline](/media/images/articles/hyperframes-skill-60fps/04-pipeline.png)
 
 ```
 [Intent Locked] 锁定 BRIEF.md 需求规范
@@ -134,7 +134,7 @@ Skill 启动后，会自动进入简短的意图对齐流程，AI 问了我 3 �
 
 在做独立产品的过程中，**不要把时间浪费在低频、高门槛的边缘技能上**。
 
-![05-quote](/media/images/hyperframes-skill-60fps/05-quote.png)
+![05-quote](/media/images/articles/hyperframes-skill-60fps/05-quote.png)
 
 我们不需要人人成为 AE 大神，也不需要去忍受文生视频模型的不可控抽卡。
 

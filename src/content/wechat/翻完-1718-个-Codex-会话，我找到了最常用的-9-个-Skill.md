@@ -1,11 +1,11 @@
 ---
 title: 翻完 1718 个 Codex 会话，我找到了最常用的 9 个 Skill
-date: '2026-08-27'
+date: '2026-12-28'
 tags: []
 description: 做独立开发这半年，我越来越认个理儿：一个人，得扮一整家公司。
-cover: /media/images/my-skills-20260803/01-cover.png
+cover: /media/images/articles/ai-overseas-20261226/01-cover.png
 ---
-![cover](/media/images/my-skills-20260803/01-cover.png)
+![cover](/media/images/articles/my-skills-20260803/01-cover.png)
 
 > 我一直以为自己用得最多的是做图那几个。翻完 Codex 历史我才发现——第一名居然是个设计 skill，大半年，调了 115 次。
 
@@ -27,7 +27,7 @@ Skill 也一样。我装了几十个，真正天天用的就这么几个，它�
 
 先把全景摆给你看（这张表你可以直接截走）：
 
-![real-use](/media/images/my-skills-20260803/03-real-usage-ranking.png)
+![real-use](/media/images/articles/my-skills-20260803/03-real-usage-ranking.png)
 
 ## 📊 我的 skill 栈：按真实调用次数排
 
@@ -181,7 +181,7 @@ Matt 是 **TypeScript 圈的顶流**，Total TypeScript 课程的作者，前 Ve
 
 翻完自己的记录我才发现，这 9 个 skill 不是散的——它们早就自己长成了几条固定流程：
 
-![](/media/images/my-skills-20260803/04-solo-company-pipelines.png)
+![](/media/images/articles/my-skills-20260803/04-solo-company-pipelines.png)
 
 **① 想清楚做啥** superpowers `brainstorming` 发散 → 扒竞品 / Reddit 证据 → 验证这需求是不是真的
 

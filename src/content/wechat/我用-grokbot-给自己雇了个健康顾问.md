@@ -10,7 +10,7 @@ description: >-
 
 ---
 
-![封面](/media/images/cover.png)
+![封面](/media/images/articles/ai-overseas-20261226/cover.png)
 
 > 作者：Felix，独立开发者
 
@@ -30,7 +30,7 @@ description: >-
 
 不花钱，不挂号，不用约时间。它只做一件事——看我的数据，像一个懂行的朋友那样，跟我说实话。
 
-![深夜工位：屏幕上的代码和手表上的 02:57](/media/images/01.png)
+![深夜工位：屏幕上的代码和手表上的 02:57](/media/images/articles/ai-overseas-20261226/01.png)
 
 ## 第一步：1.09GB，比我的项目还大
 
@@ -48,7 +48,7 @@ iPhone 的「健康」App 里有个功能叫"导出所有健康数据"，很多�
 
 然后用 Python 跑分析、画图，再把结果交给 AI。
 
-![1.09GB 瘦身到约 3.5MB](/media/images/02.png)
+![1.09GB 瘦身到约 3.5MB](/media/images/articles/ai-overseas-20261226/02.png)
 
 ## 它说的第一句话，有点扎心
 
@@ -76,7 +76,7 @@ iPhone 的「健康」App 里有个功能叫"导出所有健康数据"，很多�
 
 我自己没感觉。但数据记得。
 
-![最近 6 个月 vs 之前 12 个月活动量对比](/media/images/03.png)
+![最近 6 个月 vs 之前 12 个月活动量对比](/media/images/articles/ai-overseas-20261226/03.png)
 
 ## 我的"心肺版本号"，回退了
 
@@ -94,7 +94,7 @@ AI 没有渲染这件事，它只是说：这个指标跟训练量高度相关�
 
 这句话比任何鸡汤都有用。
 
-![VO2max 峰值 42.9，现在约 38.7](/media/images/04.png)
+![VO2max 峰值 42.9，现在约 38.7](/media/images/articles/ai-overseas-20261226/04.png)
 
 ## 真正的问题：我活在另一个时区
 
@@ -112,7 +112,7 @@ AI 没有渲染这件事，它只是说：这个指标跟训练量高度相关�
 
 一针见血。
 
-![平均睡眠窗口与睡眠时长](/media/images/05.png)
+![平均睡眠窗口与睡眠时长](/media/images/articles/ai-overseas-20261226/05.png)
 
 ## 也有好消息
 
@@ -126,7 +126,7 @@ AI 没有渲染这件事，它只是说：这个指标跟训练量高度相关�
 
 这可能是这个项目最大的收获——它还没给我什么具体建议，光是"被看见"，人就开始变了。
 
-![静息心率与 HRV 保持稳定](/media/images/06.png)
+![静息心率与 HRV 保持稳定](/media/images/articles/ai-overseas-20261226/06.png)
 
 ## 关于血氧，它比我想象的克制
 
@@ -144,7 +144,7 @@ AI 的回应反而很冷静：手表测血氧本身就有误差，戴得松、�
 
 不吓人，也不糊弄。我觉得这就是"懂行的朋友"该有的样子。
 
-![血氧数据与解读](/media/images/07.png)
+![血氧数据与解读](/media/images/articles/ai-overseas-20261226/07.png)
 
 ## 它给我开的"处方"
 
@@ -165,7 +165,7 @@ AI 的回应反而很冷静：手表测血氧本身就有误差，戴得松、�
 
 全是小步快跑、持续迭代。这很开发者。
 
-![AI 给出的睡眠与运动建议](/media/images/08.png)
+![AI 给出的睡眠与运动建议](/media/images/articles/ai-overseas-20261226/08.png)
 
 ## 我把它做成了一个 dashboard
 
@@ -180,7 +180,7 @@ AI 的回应反而很冷静：手表测血氧本身就有误差，戴得松、�
 
 压力很大，但有用。
 
-![Notion 健康看板示意](/media/images/09.png)
+![Notion 健康看板示意](/media/images/articles/ai-overseas-20261226/09.png)
 
 接下来还有两件事在路上：
 
@@ -195,7 +195,7 @@ AI 的回应反而很冷静：手表测血氧本身就有误差，戴得松、�
 
 下面是我实际走过的流程，不需要你会写很复杂的代码。
 
-![搭建流程：导出 → 瘦身 → Python 分析 → 看板](/media/images/10.png)
+![搭建流程：导出 → 瘦身 → Python 分析 → 看板](/media/images/articles/ai-overseas-20261226/10.png)
 
 ### 第 1 步：导出健康数据
 

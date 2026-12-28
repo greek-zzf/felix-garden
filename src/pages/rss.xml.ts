@@ -13,7 +13,11 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const [wechat, blog] = await Promise.all([getCollection('wechat'), getCollection('blog')]);
+  const [wechat, blog, cards] = await Promise.all([
+    getCollection('wechat'),
+    getCollection('blog'),
+    getCollection('cards'),
+  ]);
 
   const items = [
     ...wechat.map((p) => ({
@@ -30,6 +34,14 @@ export const GET: APIRoute = async () => {
       date: p.data.date,
       description: cleanDescription(p.data.description, p.data.title),
       category: p.data.category || '文章',
+      tags: p.data.tags,
+    })),
+    ...cards.map((p) => ({
+      title: p.data.title,
+      link: toAbsoluteUrl(`/cards/${p.id}/`),
+      date: p.data.date,
+      description: cleanDescription(p.data.description, p.data.title),
+      category: '贴图',
       tags: p.data.tags,
     })),
   ]

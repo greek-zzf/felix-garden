@@ -1,0 +1,289 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
+import { toParsedCard } from '../../utils/cards';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('cards')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  const parsed = entries.map((entry, idx) => toParsedCard(entry, idx, entries.length));
+
+  return parsed.map((card, idx) => ({
+    params: { slug: card.id },
+    props: {
+      card,
+      entry: entries[idx],
+      prevCard: idx < parsed.length - 1 ? parsed[idx + 1] : null,
+      nextCard: idx > 0 ? parsed[idx - 1] : null,
+      moreCards: parsed.filter((_, otherIdx) => otherIdx !== idx).slice(0, 3),
+    },
+  }));
+}
+
+const { card, entry, prevCard, nextCard, moreCards } = Astro.props;
+const paragraphs = card.bodyText.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+const slidesJson = JSON.stringify(card.slides).replace(/</g, '\\u003c');
+
+const schema = [
+  buildArticleSchema({
+    type: 'BlogPosting',
+    title: card.title,
+    description: card.description,
+    url: card.href,
+    datePublished: entry.data.date,
+    dateModified: entry.data.updated,
+    image: card.cover,
+    tags: card.tags,
+    section: '贴图',
+  }),
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '贴图', url: '/cards/' },
+    { name: card.title, url: card.href },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${card.title} - 贴图 - Felix`}
+  description={card.description || card.title}
+  ogImage={card.cover}
+  ogType="article"
+  publishedTime={entry.data.date.toISOString()}
+  modifiedTime={(entry.data.updated ?? entry.data.date).toISOString()}
+  tags={card.tags}
+  schema={schema}
+>
+  <div class="cards-breadcrumb">
+    <a href="/cards/" class="article-back" style="margin-bottom: 0;">&larr; 返回全部贴图</a>
+    <span class="cards-tl-meta">{card.href}</span>
+  </div>
+
+  <article class="cards-folio" aria-label={card.title}>
+    <!-- Left: Warm Paper Slide Folio (Scheme C) -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div class="cards-folio-mat">
+        <div class="cards-folio-frame">
+          {card.slides[0] && (
+            <img
+              id="folio-img"
+              src={card.slides[0].src}
+              alt={card.slides[0].alt || card.title}
+              loading="eager"
+            />
+          )}
+          <span class="cards-count-badge" id="folio-badge">
+            01 / {String(Math.max(card.slides.length, 1)).padStart(2, '0')}
+          </span>
+        </div>
+
+        {card.slides.length > 1 && (
+          <div class="cards-progress cards-folio-progress" id="folio-progress">
+            {card.slides.map((_, idx) => (
+              <button
+                type="button"
+                class="cards-progress-seg"
+                data-folio-jump={idx}
+                aria-label={`跳转到第 ${idx + 1} 张`}
+                aria-current={idx === 0 ? 'true' : undefined}
+              />
+            ))}
+          </div>
+        )}
+
+        <div class="cards-folio-controls">
+          <span class="cards-tl-meta" id="folio-caption">
+            {card.slides[0]?.alt || card.title}
+          </span>
+          {card.slides.length > 1 && (
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="cards-folio-btn" id="folio-prev" aria-label="上一张">&larr;</button>
+              <button type="button" class="cards-folio-btn cards-folio-btn--primary" id="folio-next" aria-label="下一张">&rarr;</button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {card.slides.length > 1 && (
+        <div class="cards-thumb-rail cards-folio-thumbs" id="folio-thumbs">
+          {card.slides.map((slide, idx) => (
+            <button
+              type="button"
+              class="cards-thumb-btn"
+              data-folio-jump={idx}
+              aria-label={`预览第 ${idx + 1} 张`}
+              aria-current={idx === 0 ? 'true' : undefined}
+            >
+              <img src={slide.src} alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <!-- Right: Editorial Note Column -->
+    <aside class="cards-folio-aside">
+      <div class="cards-folio-head">
+        <span class="cards-folio-no">{card.no}</span>
+        <time class="cards-tl-meta" datetime={card.dateIso}>{card.date}</time>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span class="cards-meta-accent">
+          {card.tags[0] || '贴图'}{card.channelLabel ? ` · ${card.channelLabel}` : ''}
+        </span>
+        <h1 class="cards-folio-title">{card.title}</h1>
+      </div>
+
+      {paragraphs.length > 0 && (
+        <div class="cards-lightbox-copy">
+          {paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
+      )}
+
+      {card.quote && <blockquote class="cards-quote">{card.quote}</blockquote>}
+
+      {card.tags.length > 0 && (
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {card.tags.map((tag) => (
+            <span class="article-tag">#{tag}</span>
+          ))}
+        </div>
+      )}
+
+      {card.related && (
+        <a href={card.related.url} class="cards-related-box">
+          <span class="cards-meta-accent">关联长文</span>
+          <span class="cards-related-title">{card.related.title}</span>
+          <span class="cards-tl-meta">阅读完整文章 &rarr;</span>
+        </a>
+      )}
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="cards-btn-solid" id="folio-copy-link">复制永久链接</button>
+        <a href="/cards/" class="cards-btn-ghost">返回瀑布流</a>
+      </div>
+    </aside>
+  </article>
+
+  <nav class="cards-pager" aria-label="上下组贴图">
+    {prevCard ? (
+      <a href={prevCard.href} class="cards-pager-link">
+        <span class="cards-tl-meta">&larr; 上一组</span>
+        <span class="cards-pager-title">{prevCard.title}</span>
+      </a>
+    ) : (
+      <a href="/cards/" class="cards-pager-link">
+        <span class="cards-tl-meta">&larr; 列表</span>
+        <span class="cards-pager-title">浏览全部贴图</span>
+      </a>
+    )}
+    {nextCard && (
+      <a href={nextCard.href} class="cards-pager-link cards-pager-link--next">
+        <span class="cards-tl-meta">下一组 &rarr;</span>
+        <span class="cards-pager-title">{nextCard.title}</span>
+      </a>
+    )}
+  </nav>
+
+  {moreCards.length > 0 && (
+    <section aria-label="继续翻阅" style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <h2 class="salon-chapter-title">继续翻阅</h2>
+        <span class="salon-chapter-meta">MORE VISUAL NOTES</span>
+      </div>
+      <div class="cards-more-grid">
+        {moreCards.map((item) => (
+          <a href={item.href} class="cards-home-card">
+            <div class="cards-home-media">
+              {item.cover && (
+                <img src={item.cover} alt={item.title} loading="lazy" decoding="async" />
+              )}
+              <span class="cards-count-badge">{item.slides.length} 张</span>
+            </div>
+            <div class="cards-home-meta">
+              <span class="cards-meta-accent">{item.no} &middot; {item.tags[0] || '贴图'}</span>
+              <span class="cards-home-title">{item.title}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <script type="application/json" id="folio-slides" is:inline set:html={slidesJson} />
+  <script>
+    interface Slide { src: string; alt: string }
+    const dataEl = document.getElementById('folio-slides');
+    const slides: Slide[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+
+    const imgEl = document.getElementById('folio-img') as HTMLImageElement | null;
+    const badgeEl = document.getElementById('folio-badge');
+    const captionEl = document.getElementById('folio-caption');
+    const jumpBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-folio-jump]'));
+    const copyBtn = document.getElementById('folio-copy-link') as HTMLButtonElement | null;
+
+    let idx = 0;
+    const fallbackTitle = captionEl?.textContent || '';
+
+    function showSlide(nextIdx: number) {
+      if (slides.length === 0) return;
+      idx = ((nextIdx % slides.length) + slides.length) % slides.length;
+      const slide = slides[idx];
+      if (imgEl) {
+        imgEl.src = slide.src;
+        imgEl.alt = slide.alt || fallbackTitle;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
+      if (captionEl) {
+        captionEl.textContent = slide.alt || fallbackTitle;
+      }
+      jumpBtns.forEach((btn) => {
+        const match = Number(btn.dataset.folioJump) === idx;
+        if (match) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if (slides.length > 1) {
+      document.getElementById('folio-prev')?.addEventListener('click', () => showSlide(idx - 1));
+      document.getElementById('folio-next')?.addEventListener('click', () => showSlide(idx + 1));
+      jumpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => showSlide(Number(btn.dataset.folioJump || '0')));
+      });
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.target instanceof HTMLElement &&
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)
+        ) {
+          return;
+        }
+        if (event.key === 'ArrowLeft') showSlide(idx - 1);
+        if (event.key === 'ArrowRight') showSlide(idx + 1);
+      });
+    }
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = '已复制链接 ✓';
+        copyBtn.dataset.copied = 'true';
+        window.setTimeout(() => {
+          copyBtn.textContent = '复制永久链接';
+          copyBtn.dataset.copied = 'false';
+        }, 2000);
+      } catch {
+        copyBtn.textContent = window.location.href;
+      }
+    });
+  </script>
+</BaseLayout>

@@ -3,12 +3,15 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { WORKS } from '../data/works';
 import { SITE } from '../data/site';
+import { toParsedCard } from '../utils/cards';
 
 const sortByDateDesc = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
   b.data.date.getTime() - a.data.date.getTime();
 
 const wechatPosts = (await getCollection('wechat')).sort(sortByDateDesc);
 const blogPosts = (await getCollection('blog')).sort(sortByDateDesc);
+const cardEntries = (await getCollection('cards')).sort(sortByDateDesc);
+const latestCards = cardEntries.slice(0, 4).map((entry, idx) => toParsedCard(entry, idx, cardEntries.length));
 const shenzhenDocs = (await getCollection('shenzhen'))
   .filter((d) => !d.id.includes('/'))
   .sort((a, b) => a.id.localeCompare(b.id));
@@ -148,6 +151,38 @@ const formatMonthYear = (d: Date) =>
       </ul>
     </div>
   </section>
+
+  <!-- Optional Visual Notes Strip (renders once SocialCard/ has published posts) -->
+  {latestCards.length > 0 && (
+    <section id="cards" class="salon-chapter" aria-label="近期贴图">
+      <div class="salon-chapter-aside">
+        <span class="salon-roman">Cards.</span>
+        <h2 class="salon-chapter-title">贴图精选</h2>
+        <span class="salon-chapter-meta">{cardEntries.length} VISUAL NOTES</span>
+        <a href="/cards/" class="salon-chapter-link">全部贴图 &rarr;</a>
+      </div>
+      <div class="salon-chapter-body">
+        <div class="cards-home-strip">
+          {latestCards.map((card) => (
+            <a href={card.href} class="cards-home-card">
+              <div class="cards-home-media">
+                {card.cover && (
+                  <img src={card.cover} alt={card.title} loading="lazy" decoding="async" />
+                )}
+                <span class="cards-count-badge">{card.slides.length} 张</span>
+              </div>
+              <div class="cards-home-meta">
+                <span class="cards-meta-accent">
+                  {card.tags[0] || '贴图'} &middot; {card.date}
+                </span>
+                <span class="cards-home-title">{card.title}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- CHAPTER III: Living in Shenzhen -->
   <section id="living" class="salon-chapter" aria-label="深圳与生活">

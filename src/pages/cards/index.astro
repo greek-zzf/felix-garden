@@ -1,0 +1,581 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+import { toParsedCard } from '../../utils/cards';
+
+const entries = (await getCollection('cards')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const cards = entries.map((entry, idx) => toParsedCard(entry, idx, entries.length));
+const totalSlides = cards.reduce((sum, c) => sum + c.slides.length, 0);
+
+const tagCounts = new Map<string, number>();
+for (const card of cards) {
+  for (const tag of card.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE.url}/cards/#collection`,
+    url: `${SITE.url}/cards/`,
+    name: '贴图 - Felix',
+    description: '收拢小红书、公众号贴图与 X 上的卡片合集与图文复盘。',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+  },
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '贴图', url: '/cards/' },
+  ]),
+];
+
+const serializedCards = JSON.stringify(cards).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="贴图 - Felix"
+  description="收拢小红书、公众号贴图与 X 上的卡片合集与图文复盘。"
+  ogImage={cards[0]?.cover}
+  schema={schema}
+>
+  <section class="cards-head-row">
+    <div class="page-intro">
+      <span class="salon-kicker">SECTION III &middot; VISUAL NOTES ({cards.length})</span>
+      <h1 class="page-title">贴图</h1>
+      <p class="page-desc">
+        收拢小红书、公众号贴图与 X 上的卡片合集。默认按原始画幅瀑布流浏览，可随时切换时间线；点开任意一组进入画册式翻页阅读。
+      </p>
+    </div>
+
+    {cards.length > 0 && (
+      <div class="cards-view-toggle" role="group" aria-label="视图切换">
+        <button
+          type="button"
+          class="cards-toggle-btn"
+          data-view-btn="masonry"
+          aria-pressed="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="2" width="5" height="6" />
+            <rect x="9" y="2" width="5" height="4" />
+            <rect x="2" y="10" width="5" height="4" />
+            <rect x="9" y="8" width="5" height="6" />
+          </svg>
+          <span>瀑布流</span>
+        </button>
+        <button
+          type="button"
+          class="cards-toggle-btn"
+          data-view-btn="timeline"
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="2" y1="4" x2="5" y2="4" />
+            <line x1="7.5" y1="4" x2="14" y2="4" />
+            <line x1="2" y1="8" x2="5" y2="8" />
+            <line x1="7.5" y1="8" x2="14" y2="8" />
+            <line x1="2" y1="12" x2="5" y2="12" />
+            <line x1="7.5" y1="12" x2="14" y2="12" />
+          </svg>
+          <span>时间线</span>
+        </button>
+      </div>
+    )}
+  </section>
+
+  {cards.length === 0 ? (
+    <section class="cards-empty" aria-label="暂无贴图">
+      <span class="salon-kicker">READY FOR SOCIALCARD</span>
+      <h2>等待第一组贴图同步</h2>
+      <p>
+        站点已经接入 Obsidian 的 <code>SocialCard</code> 白名单目录。在里面新建一篇 <code>.md</code> 笔记，放入图片与简短配文，然后运行 <code>pnpm sync</code> 即可自动出现在这里（同时出现在首页精选条与 <code>/cards/[slug]/</code> 独立详情页）。
+      </p>
+      <pre><code>{`---
+title: 全职出海这一年，收入账长这样
+date: 2026-12-27
+tags: [年度复盘, 独立开发]
+channels: [公众号贴图, 小红书]
+quote: 比账面支出更贵的，是用忙碌逃避判断所交的恐惧税。
+related: "[[全职 AI 出海一整年：算清我的收入、支出和安全垫]]"
+---
+
+![[01-income.png|全年收入账]]
+![[02-cost.png|工具与基建成本]]
+
+把真实的数字先摊在桌面上。`}</code></pre>
+    </section>
+  ) : (
+    <>
+      <section class="cards-filter-bar" aria-label="主题筛选">
+        <div class="cards-filter-tabs">
+          <button
+            type="button"
+            class="cards-filter-btn"
+            data-tag-btn="__all__"
+            aria-pressed="true"
+          >
+            全部 {cards.length}
+          </button>
+          {tags.map(([tag, count]) => (
+            <button
+              type="button"
+              class="cards-filter-btn"
+              data-tag-btn={tag}
+              aria-pressed="false"
+            >
+              {tag} {count}
+            </button>
+          ))}
+        </div>
+        <span class="cards-summary" id="cards-summary">
+          显示 {cards.length} 组 &middot; 共 {totalSlides} 张
+        </span>
+      </section>
+
+      <!-- View 1: Curated Staggered Masonry (Scheme A, default) -->
+      <section id="cards-masonry" class="cards-masonry" aria-label="贴图瀑布流">
+        {cards.map((card, cardIdx) => (
+          <article
+            class="cards-masonry-item"
+            data-card-tags={JSON.stringify(card.tags)}
+            data-slide-count={card.slides.length}
+          >
+            <button
+              type="button"
+              class="cards-card-trigger"
+              data-open-card={cardIdx}
+              data-open-slide={0}
+              aria-label={`翻阅贴图：${card.title}（共 ${card.slides.length} 张）`}
+            >
+              {card.cover && (
+                <div class="cards-media-frame">
+                  <img
+                    src={card.cover}
+                    alt={card.slides[0]?.alt || card.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="cards-count-badge">{card.slides.length} 张</span>
+                </div>
+              )}
+              <div class="cards-card-copy">
+                <div class="cards-card-top">
+                  <span class="cards-meta-accent">{card.tags[0] || '贴图'}</span>
+                  <time class="cards-meta-date" datetime={card.dateIso}>{card.date}</time>
+                </div>
+                <h2 class="cards-card-title">{card.title}</h2>
+                {card.description && (
+                  <p class="cards-card-excerpt">{card.description}</p>
+                )}
+                <div class="cards-card-foot">
+                  <span>{card.channelLabel || `${card.slides.length} 张`}</span>
+                  <span class="cards-card-foot-action">翻阅 &rarr;</span>
+                </div>
+              </div>
+            </button>
+          </article>
+        ))}
+      </section>
+
+      <!-- View 2: Editorial Timeline with Adaptive X Grids (Scheme B) -->
+      <section id="cards-timeline" class="cards-timeline" aria-label="贴图时间线" hidden>
+        {cards.map((card, cardIdx) => {
+          const shownCount = Math.min(card.slides.length, 4);
+          const gridMod = shownCount <= 1 ? '1' : shownCount === 2 ? '2' : shownCount === 3 ? '3' : '4';
+          return (
+            <article
+              class="cards-tl-row"
+              data-card-tags={JSON.stringify(card.tags)}
+              data-slide-count={card.slides.length}
+            >
+              <aside class="cards-tl-aside">
+                <span class="cards-tl-no">{card.no}</span>
+                <time class="cards-tl-date" datetime={card.dateIso}>{card.date}</time>
+                {card.tags[0] && (
+                  <span class="cards-meta-accent">#{card.tags[0]}</span>
+                )}
+                {card.channelLabel && (
+                  <span class="cards-tl-meta">{card.channelLabel}</span>
+                )}
+              </aside>
+              <div class="cards-tl-body">
+                <h2 class="cards-tl-title">{card.title}</h2>
+                {card.description && (
+                  <p class="cards-tl-excerpt">{card.description}</p>
+                )}
+                {card.slides.length > 0 && (
+                  <div class={`cards-x-grid cards-x-grid--${gridMod}`}>
+                    {card.slides.slice(0, shownCount).map((slide, sIdx) => {
+                      const overflow = sIdx === 3 ? card.slides.length - 4 : 0;
+                      return (
+                        <button
+                          type="button"
+                          class="cards-x-tile"
+                          data-open-card={cardIdx}
+                          data-open-slide={sIdx}
+                          aria-label={`查看 ${card.title} 第 ${sIdx + 1} 张`}
+                        >
+                          <img
+                            src={slide.src}
+                            alt={slide.alt || card.title}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          {overflow > 0 && (
+                            <span class="cards-x-overflow">
+                              <span class="cards-x-overflow-num">+{overflow}</span>
+                              <span class="cards-x-overflow-label">展开全部</span>
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                <div class="cards-tl-foot">
+                  <span>{card.slides.length} 张图 &middot; 点击放大翻页</span>
+                  <a href={card.href} class="inline-arrow-link">打开独立画册页 &rarr;</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <!-- Fusion Lightbox Modal (Deep Forest Gallery + Scheme C Progress Bar) -->
+      <div
+        id="cards-lightbox"
+        class="cards-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lb-title"
+        hidden
+      >
+        <div class="cards-lightbox-dialog">
+          <div class="cards-lightbox-stage">
+            <div class="cards-lightbox-top">
+              <span id="lb-counter"></span>
+              <div class="cards-lightbox-nav-btns">
+                <button type="button" class="cards-stage-btn" id="lb-prev-slide" aria-label="上一张">&larr;</button>
+                <button type="button" class="cards-stage-btn" id="lb-next-slide" aria-label="下一张">&rarr;</button>
+              </div>
+            </div>
+            <div class="cards-lightbox-img-wrap">
+              <img id="lb-img" src="" alt="" />
+            </div>
+            <div class="cards-progress" id="lb-progress"></div>
+            <div class="cards-thumb-rail" id="lb-thumbs"></div>
+          </div>
+
+          <div class="cards-lightbox-panel">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="cards-lightbox-panel-top">
+                <span class="cards-meta-accent" id="lb-kicker"></span>
+                <button type="button" class="cards-lightbox-close" id="lb-close" aria-label="关闭灯箱">&times;</button>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <h2 class="cards-lightbox-title" id="lb-title"></h2>
+                <span class="cards-tl-meta" id="lb-meta"></span>
+              </div>
+              <div class="cards-lightbox-copy" id="lb-copy"></div>
+              <blockquote class="cards-quote" id="lb-quote" hidden></blockquote>
+              <div class="cards-lightbox-links">
+                <a id="lb-detail-link" href="/cards/" class="inline-arrow-link">在独立页打开 &nearr;</a>
+                <a id="lb-related-link" href="/" class="inline-arrow-link" hidden>关联长文 &rarr;</a>
+              </div>
+            </div>
+
+            <div class="cards-lightbox-foot">
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="cards-btn-ghost" id="lb-prev-post">&larr; 上一组</button>
+                <button type="button" class="cards-btn-ghost" id="lb-next-post">下一组 &rarr;</button>
+              </div>
+              <button type="button" class="cards-btn-solid" id="lb-copy-link">复制链接</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script type="application/json" id="cards-data" is:inline set:html={serializedCards} />
+      <script>
+        interface CardSlide { src: string; alt: string }
+        interface CardData {
+          id: string;
+          no: string;
+          title: string;
+          date: string;
+          tags: string[];
+          channelLabel: string;
+          bodyText: string;
+          quote?: string;
+          related?: { title: string; url: string };
+          slides: CardSlide[];
+          href: string;
+        }
+
+        const dataEl = document.getElementById('cards-data');
+        const cards: CardData[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+
+        const masonryEl = document.getElementById('cards-masonry');
+        const timelineEl = document.getElementById('cards-timeline');
+        const summaryEl = document.getElementById('cards-summary');
+        const viewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-btn]'));
+        const tagBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-btn]'));
+
+        let activeTag = '__all__';
+        let visibleIndices = cards.map((_, i) => i);
+
+        function setView(mode: 'masonry' | 'timeline') {
+          if (masonryEl) masonryEl.hidden = mode !== 'masonry';
+          if (timelineEl) timelineEl.hidden = mode !== 'timeline';
+          viewBtns.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.viewBtn === mode));
+          });
+        }
+
+        viewBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setView(btn.dataset.viewBtn === 'timeline' ? 'timeline' : 'masonry');
+          });
+        });
+
+        function applyFilter(tag: string) {
+          activeTag = tag;
+          tagBtns.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.tagBtn === tag));
+          });
+          visibleIndices = [];
+          let slideSum = 0;
+
+          const items = Array.from(document.querySelectorAll<HTMLElement>('[data-card-tags]'));
+          items.forEach((el) => {
+            const tags: string[] = JSON.parse(el.dataset.cardTags || '[]');
+            const show = tag === '__all__' || tags.includes(tag);
+            el.hidden = !show;
+          });
+
+          cards.forEach((c, idx) => {
+            if (tag === '__all__' || c.tags.includes(tag)) {
+              visibleIndices.push(idx);
+              slideSum += c.slides.length;
+            }
+          });
+
+          if (summaryEl) {
+            summaryEl.textContent = `显示 ${visibleIndices.length} 组 · 共 ${slideSum} 张`;
+          }
+        }
+
+        tagBtns.forEach((btn) => {
+          btn.addEventListener('click', () => applyFilter(btn.dataset.tagBtn || '__all__'));
+        });
+
+        // Lightbox
+        const lb = document.getElementById('cards-lightbox');
+        const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
+        const lbCounter = document.getElementById('lb-counter');
+        const lbProgress = document.getElementById('lb-progress');
+        const lbThumbs = document.getElementById('lb-thumbs');
+        const lbKicker = document.getElementById('lb-kicker');
+        const lbTitle = document.getElementById('lb-title');
+        const lbMeta = document.getElementById('lb-meta');
+        const lbCopy = document.getElementById('lb-copy');
+        const lbQuote = document.getElementById('lb-quote');
+        const lbDetailLink = document.getElementById('lb-detail-link') as HTMLAnchorElement | null;
+        const lbRelatedLink = document.getElementById('lb-related-link') as HTMLAnchorElement | null;
+        const lbCopyBtn = document.getElementById('lb-copy-link') as HTMLButtonElement | null;
+
+        let activeCardIdx = 0;
+        let activeSlideIdx = 0;
+        let lastTrigger: HTMLElement | null = null;
+
+        function resetCopyBtn() {
+          if (!lbCopyBtn) return;
+          lbCopyBtn.textContent = '复制链接';
+          lbCopyBtn.dataset.copied = 'false';
+        }
+
+        function renderSlide() {
+          const card = cards[activeCardIdx];
+          if (!card || card.slides.length === 0) return;
+          const len = card.slides.length;
+          activeSlideIdx = ((activeSlideIdx % len) + len) % len;
+          const slide = card.slides[activeSlideIdx];
+
+          if (lbImg) {
+            lbImg.src = slide.src;
+            lbImg.alt = slide.alt || card.title;
+          }
+          if (lbCounter) {
+            const label = `${String(activeSlideIdx + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')}`;
+            lbCounter.textContent = slide.alt ? `${label} · ${slide.alt}` : label;
+          }
+
+          if (lbProgress) {
+            lbProgress.replaceChildren();
+            card.slides.forEach((_, idx) => {
+              const seg = document.createElement('button');
+              seg.type = 'button';
+              seg.className = 'cards-progress-seg';
+              seg.setAttribute('aria-label', `跳转到第 ${idx + 1} 张`);
+              if (idx === activeSlideIdx) seg.setAttribute('aria-current', 'true');
+              seg.addEventListener('click', () => {
+                activeSlideIdx = idx;
+                renderSlide();
+              });
+              lbProgress.appendChild(seg);
+            });
+          }
+
+          if (lbThumbs) {
+            lbThumbs.replaceChildren();
+            card.slides.forEach((s, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'cards-thumb-btn';
+              btn.setAttribute('aria-label', `切换到第 ${idx + 1} 张`);
+              if (idx === activeSlideIdx) btn.setAttribute('aria-current', 'true');
+              const img = document.createElement('img');
+              img.src = s.src;
+              img.alt = '';
+              btn.appendChild(img);
+              btn.addEventListener('click', () => {
+                activeSlideIdx = idx;
+                renderSlide();
+              });
+              lbThumbs.appendChild(btn);
+            });
+          }
+        }
+
+        function renderCard() {
+          const card = cards[activeCardIdx];
+          if (!card) return;
+          resetCopyBtn();
+
+          if (lbKicker) {
+            lbKicker.textContent = `${card.no}${card.tags[0] ? ` · ${card.tags[0]}` : ''}`;
+          }
+          if (lbTitle) lbTitle.textContent = card.title;
+          if (lbMeta) {
+            lbMeta.textContent = card.channelLabel ? `${card.date} · ${card.channelLabel}` : card.date;
+          }
+          if (lbCopy) {
+            lbCopy.replaceChildren();
+            const paras = card.bodyText.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+            paras.forEach((text) => {
+              const p = document.createElement('p');
+              p.textContent = text;
+              lbCopy.appendChild(p);
+            });
+          }
+          if (lbQuote) {
+            if (card.quote) {
+              lbQuote.textContent = card.quote;
+              lbQuote.hidden = false;
+            } else {
+              lbQuote.hidden = true;
+            }
+          }
+          if (lbDetailLink) {
+            lbDetailLink.href = card.href;
+          }
+          if (lbRelatedLink) {
+            if (card.related) {
+              lbRelatedLink.href = card.related.url;
+              lbRelatedLink.textContent = `关联长文：${card.related.title} →`;
+              lbRelatedLink.hidden = false;
+            } else {
+              lbRelatedLink.hidden = true;
+            }
+          }
+
+          renderSlide();
+        }
+
+        function openLightbox(cardIdx: number, slideIdx: number, trigger: HTMLElement) {
+          if (!lb || !cards[cardIdx]) return;
+          lastTrigger = trigger;
+          activeCardIdx = cardIdx;
+          activeSlideIdx = slideIdx;
+          renderCard();
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
+          document.getElementById('lb-close')?.focus();
+        }
+
+        function closeLightbox() {
+          if (!lb || lb.hidden) return;
+          lb.hidden = true;
+          document.body.style.overflow = '';
+          lastTrigger?.focus();
+        }
+
+        function stepPost(delta: number) {
+          if (visibleIndices.length === 0) return;
+          const pos = visibleIndices.indexOf(activeCardIdx);
+          const nextPos = pos === -1 ? 0 : (pos + delta + visibleIndices.length) % visibleIndices.length;
+          activeCardIdx = visibleIndices[nextPos];
+          activeSlideIdx = 0;
+          renderCard();
+        }
+
+        document.querySelectorAll<HTMLElement>('[data-open-card]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cIdx = Number(btn.dataset.openCard);
+            const sIdx = Number(btn.dataset.openSlide || '0');
+            openLightbox(cIdx, sIdx, btn);
+          });
+        });
+
+        document.getElementById('lb-close')?.addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev-slide')?.addEventListener('click', () => {
+          activeSlideIdx -= 1;
+          renderSlide();
+        });
+        document.getElementById('lb-next-slide')?.addEventListener('click', () => {
+          activeSlideIdx += 1;
+          renderSlide();
+        });
+        document.getElementById('lb-prev-post')?.addEventListener('click', () => stepPost(-1));
+        document.getElementById('lb-next-post')?.addEventListener('click', () => stepPost(1));
+
+        lb?.addEventListener('click', (event) => {
+          if (event.target === lb) closeLightbox();
+        });
+
+        lbCopyBtn?.addEventListener('click', async () => {
+          const card = cards[activeCardIdx];
+          if (!card || !lbCopyBtn) return;
+          const url = new URL(card.href, window.location.origin).toString();
+          try {
+            await navigator.clipboard.writeText(url);
+            lbCopyBtn.textContent = '已复制链接 ✓';
+            lbCopyBtn.dataset.copied = 'true';
+            window.setTimeout(resetCopyBtn, 2000);
+          } catch {
+            lbCopyBtn.textContent = url;
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (!lb || lb.hidden) return;
+          if (event.key === 'Escape') {
+            closeLightbox();
+          } else if (event.key === 'ArrowLeft') {
+            activeSlideIdx -= 1;
+            renderSlide();
+          } else if (event.key === 'ArrowRight') {
+            activeSlideIdx += 1;
+            renderSlide();
+          }
+        });
+      </script>
+    </>
+  )}
+</BaseLayout>

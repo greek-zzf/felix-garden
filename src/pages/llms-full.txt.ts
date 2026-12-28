@@ -15,9 +15,10 @@ function stripMarkdownNoise(body: string, maxChars = 2500): string {
 }
 
 export const GET: APIRoute = async () => {
-  const [wechat, blog, shenzhen] = await Promise.all([
+  const [wechat, blog, cards, shenzhen] = await Promise.all([
     getCollection('wechat'),
     getCollection('blog'),
+    getCollection('cards'),
     getCollection('shenzhen'),
   ]);
 
@@ -26,6 +27,7 @@ export const GET: APIRoute = async () => {
 
   const sortedWechat = [...wechat].sort(sortByDateDesc);
   const sortedBlog = [...blog].sort(sortByDateDesc);
+  const sortedCards = [...cards].sort(sortByDateDesc);
   const sortedShenzhen = [...shenzhen].sort((a, b) => a.id.localeCompare(b.id));
 
   const lines: string[] = [
@@ -82,6 +84,15 @@ export const GET: APIRoute = async () => {
   for (const p of sortedBlog) {
     const date = p.data.date.toISOString().slice(0, 10);
     lines.push(`- ${date} | [${p.data.title}](${toAbsoluteUrl(`/blog/${p.id}/`)}) — ${cleanDescription(p.data.description, '')}`);
+  }
+
+  if (sortedCards.length > 0) {
+    lines.push('');
+    lines.push('### Visual Notes (Social Cards)');
+    for (const c of sortedCards) {
+      const date = c.data.date.toISOString().slice(0, 10);
+      lines.push(`- ${date} | [${c.data.title}](${toAbsoluteUrl(`/cards/${c.id}/`)}) — ${cleanDescription(c.data.description, '')}`);
+    }
   }
 
   lines.push('');

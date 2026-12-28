@@ -329,6 +329,42 @@ for (const entry of entries) {
   if (typeof data.category === 'string' && data.category.trim()) {
     frontmatter.category = data.category.trim();
   }
+
+  const rawChannels = data.channels ?? data.channel;
+  const channelList = Array.isArray(rawChannels)
+    ? rawChannels
+    : typeof rawChannels === 'string'
+      ? rawChannels.split(/[,，、·]/)
+      : [];
+  const channels = [...new Set(channelList.map((c) => String(c).trim()).filter(Boolean))];
+  if (channels.length > 0) {
+    frontmatter.channels = channels;
+  }
+
+  if (typeof data.quote === 'string' && data.quote.trim()) {
+    frontmatter.quote = data.quote.trim();
+  }
+
+  if (typeof data.related === 'string' && data.related.trim()) {
+    const rawRelated = data.related.trim();
+    const wikiMatch = rawRelated.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
+    if (wikiMatch) {
+      const cleanedTarget = wikiMatch[1].split('#')[0].trim().replace(/\.md$/i, '');
+      const label = (wikiMatch[2] || path.basename(cleanedTarget)).trim();
+      const targetUrl =
+        linkIndex.get(cleanedTarget.toLowerCase()) ||
+        linkIndex.get(path.basename(cleanedTarget).toLowerCase());
+      if (targetUrl) {
+        frontmatter.related = { title: label, url: encodeURI(targetUrl) };
+      }
+    } else if (/^(https?:\/\/|\/)/i.test(rawRelated)) {
+      frontmatter.related = {
+        title: typeof data.relatedTitle === 'string' && data.relatedTitle.trim() ? data.relatedTitle.trim() : rawRelated,
+        url: rawRelated,
+      };
+    }
+  }
+
   const cover = data.cover || data.index_img;
   if (typeof cover === 'string' && cover.trim()) {
     const trimmedCover = cover.trim();

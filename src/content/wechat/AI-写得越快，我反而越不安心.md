@@ -3,9 +3,9 @@ title: AI 写得越快，我反而越不安心
 date: '2026-08-01'
 tags: []
 description: AI 写代码越来越快。
-cover: /media/images/ai-overseas-20261226/01-cover.png
+cover: /media/images/articles/ai-overseas-20261226/01-cover.png
 ---
-![01-cover](/media/images/songless-m3/01-cover.png)
+![01-cover](/media/images/articles/songless-m3/01-cover.png)
 
 AI 写代码越来越快。
 
@@ -115,7 +115,7 @@ AI 只能一边猜我的需求，一边猜项目边界，再一边完成代码�
 
 ## Skills 没有接管项目，它给每一步加了检查点
 
-![02-five-checkpoints](/media/images/loomet-skills-anxin/02-five-checkpoints.png)
+![02-five-checkpoints](/media/images/articles/loomet-skills-anxin/02-five-checkpoints.png)
 
 后来我开始使用 [mattpocock/skills](https://github.com/mattpocock/skills)。
 
@@ -151,7 +151,7 @@ AI 只能一边猜我的需求，一边猜项目边界，再一边完成代码�
 
 ## 问题没有消失，但它们终于有了入口
 
-![03-control-compare](/media/images/loomet-skills-anxin/03-control-compare.png)
+![03-control-compare](/media/images/articles/loomet-skills-anxin/03-control-compare.png)
 
 我不想说，用了这套 Skills 以后，AI 就不会再写出 Bug。
 

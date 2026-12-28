@@ -5,9 +5,10 @@ import { WORKS } from '../data/works';
 import { cleanDescription, toAbsoluteUrl } from '../utils/seo';
 
 export const GET: APIRoute = async () => {
-  const [wechat, blog, shenzhen] = await Promise.all([
+  const [wechat, blog, cards, shenzhen] = await Promise.all([
     getCollection('wechat'),
     getCollection('blog'),
+    getCollection('cards'),
     getCollection('shenzhen'),
   ]);
 
@@ -16,6 +17,7 @@ export const GET: APIRoute = async () => {
 
   const sortedWechat = [...wechat].sort(sortByDateDesc);
   const sortedBlog = [...blog].sort(sortByDateDesc);
+  const sortedCards = [...cards].sort(sortByDateDesc);
   const topShenzhen = shenzhen
     .filter((d) => !d.id.includes('/'))
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -33,6 +35,7 @@ export const GET: APIRoute = async () => {
     `- [造物与作品](${SITE.url}/works/): Felix 独立设计并维护的 ${WORKS.length} 个线上产品与 iOS 应用`,
     `- [微信文章](${SITE.url}/wechat/): 独立开发出海、AI 工具与 Agent 工作流的真实复盘（共 ${sortedWechat.length} 篇）`,
     `- [文章档案](${SITE.url}/blog/): Java 后端架构、分布式系统与个人觉察笔记（共 ${sortedBlog.length} 篇）`,
+    `- [贴图](${SITE.url}/cards/): 小红书、公众号贴图与 X 图文卡片合集（共 ${sortedCards.length} 组）`,
     `- [深圳生活指南](${SITE.url}/shenzhen/): 深圳手冲咖啡馆、社区餐馆与城市散步记录（共 ${shenzhen.length} 篇）`,
     `- [关于 Felix](${SITE.url}/about/): 个人经历、数字花园构建工艺与写作理念`,
     `- [RSS Feed](${SITE.url}/rss.xml): 最新文章订阅源`,
@@ -69,6 +72,16 @@ export const GET: APIRoute = async () => {
     ...topShenzhen.map((d) => `- [${d.data.title}](${toAbsoluteUrl(`/shenzhen/${d.id}/`)})`),
     '',
   ];
+
+  if (sortedCards.length > 0) {
+    lines.push('## Visual Notes (Social Cards)', '');
+    for (const c of sortedCards) {
+      const date = c.data.date.toISOString().slice(0, 10);
+      const desc = cleanDescription(c.data.description, '');
+      lines.push(`- [${c.data.title}](${toAbsoluteUrl(`/cards/${c.id}/`)}) (${date})${desc ? `: ${desc}` : ''}`);
+    }
+    lines.push('');
+  }
 
   return new Response(lines.join('\n'), {
     headers: {

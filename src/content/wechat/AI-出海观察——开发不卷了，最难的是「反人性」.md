@@ -5,7 +5,7 @@ tags:
   - AI出海
   - 公众号
 description: 哈喽，我是 Felix。
-cover: /media/images/ai-overseas-20261226/01-cover.png
+cover: /media/images/articles/ai-overseas-20261226/01-cover.png
 ---
 哈喽，我是 Felix。
 
@@ -27,7 +27,7 @@ cover: /media/images/ai-overseas-20261226/01-cover.png
 
 只是跟以前不太一样了，现在卷的早不是开发能力，而是营销和增长。大家都能靠 AI 很快把东西做出来，最后拼的就变成了谁更会往外推，谁能持续搞到流量。
 
-![02-era-shift](/media/images/ai-overseas-20261226/02-era-shift.jpg)
+![02-era-shift](/media/images/articles/ai-overseas-20261226/02-era-shift.jpg)
 
 也有朋友问我，没开发过产品的人能不能做。能做，只是上手会慢一些。现在的环境里，技术上基本没什么门槛了，真要说门槛，其实是时间，还有心态。
 
@@ -45,7 +45,7 @@ cover: /media/images/ai-overseas-20261226/01-cover.png
 
 我观察下来，网页小游戏的变现大多也比较直接，基本就是接广告，比如 Google AdSense 这类平台。
 
-![03-light-start](/media/images/ai-overseas-20261226/03-light-start.jpg)
+![03-light-start](/media/images/articles/ai-overseas-20261226/03-light-start.jpg)
 
 ## SEO 和 GEO 只是标配，流量还得看社媒
 
@@ -82,7 +82,7 @@ cover: /media/images/ai-overseas-20261226/01-cover.png
 
 你经常会辛辛苦苦做出一个自己挺满意的东西，发出去之后却一点水花都没有，没有任何正反馈。就像我自己之前做过一个记录香水的网站，整体自我感觉做得非常好，但发出去之后一点反应都没有。
 
-![04-mindset](/media/images/ai-overseas-20261226/04-mindset.jpg)
+![04-mindset](/media/images/articles/ai-overseas-20261226/04-mindset.jpg)
 
 更难受的是，这种时候你还得时不时冷静下来评估，这东西到底是再坚持投入一阵子，还是干脆停掉换下一个？
 
