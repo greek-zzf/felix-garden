@@ -3,7 +3,7 @@ title: AI 写得越快，我反而越不安心
 date: '2026-08-01'
 tags: []
 description: AI 写代码越来越快。
-cover: 01-cover.png
+cover: /media/images/ai-overseas-20261226/01-cover.png
 ---
 ![01-cover](/media/images/songless-m3/01-cover.png)
 

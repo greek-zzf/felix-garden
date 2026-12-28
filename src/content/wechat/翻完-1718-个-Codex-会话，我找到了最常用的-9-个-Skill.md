@@ -3,7 +3,7 @@ title: 翻完 1718 个 Codex 会话，我找到了最常用的 9 个 Skill
 date: '2026-08-27'
 tags: []
 description: 做独立开发这半年，我越来越认个理儿：一个人，得扮一整家公司。
-cover: images/my-skills-20260803/01-cover.png
+cover: /media/images/my-skills-20260803/01-cover.png
 ---
 ![cover](/media/images/my-skills-20260803/01-cover.png)
 

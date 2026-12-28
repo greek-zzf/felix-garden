@@ -7,7 +7,8 @@ description: >-
   在 Web 开发中，会使用一些技术来维持用户登录状态。此时，你会立刻想到 Session，但如果要你解释为什么能维持登录状态，你也只能说：大概是
   SessionId 之类的，巴拉巴拉。
 category: 博客专栏
-cover: 'https://image.felix.garden/image/picture/Web%E4%B8%AD%E7%9A%84Session/cover.png'
+cover: >-
+  https://image.felix.garden/image/picture/Web%E4%B8%AD%E7%9A%84Session/cover.png
 ---
 > 博客参考：https://blog.by24.cn/archives/about-session.html#comment-10457
 > 推荐阅读：http://cryto.net/~joepie91/blog/2016/06/13/stop-using-jwt-for-sessions/

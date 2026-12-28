@@ -3,7 +3,7 @@ title: 没招动效师，靠问答把 60fps 宣传片做完了
 date: '2026-08-25'
 tags: []
 description: 最近在准备 Songless（我的猜歌 iOS App）的 App Store 审核与上线预热。
-cover: images/hyperframes-skill-60fps/01-cover.png
+cover: /media/images/hyperframes-skill-60fps/01-cover.png
 ---
 ![01-cover](/media/images/hyperframes-skill-60fps/01-cover.png)
 
