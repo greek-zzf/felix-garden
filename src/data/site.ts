@@ -37,15 +37,20 @@ export const SITE = {
       },
       {
         label: 'LinkedIn',
-        handle: 'zhou-zhaofeng',
-        url: 'https://www.linkedin.com/in/zhou-zhaofeng-333b26337/',
+        handle: 'felixzhou-dev',
+        url: 'https://www.linkedin.com/in/felixzhou-dev/',
+      },
+      {
+        label: '公众号',
+        handle: 'Felix的AI笔记',
+        qrImage: '/images/salon/wechat-qr.png',
       },
     ],
     sameAs: [
       'https://github.com/greek-zzf',
       'https://x.com/zhouzhaofeng5',
       'https://web.okjike.com/u/FAA0D1D9-7C81-4D88-B4C2-2978D66B2720',
-      'https://www.linkedin.com/in/zhou-zhaofeng-333b26337/',
+      'https://www.linkedin.com/in/felixzhou-dev/',
     ],
   },
 } as const;

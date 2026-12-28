@@ -40,7 +40,9 @@ export const GET: APIRoute = async () => {
     '',
     '## Author Profiles',
     '',
-    ...SITE.author.socials.map((s) => `- [${s.label} (${s.handle})](${s.url})`),
+    ...SITE.author.socials.map((s) =>
+      'url' in s ? `- [${s.label} (${s.handle})](${s.url})` : `- ${s.label}: ${s.handle}`
+    ),
     '',
     '## Products & Tools by Felix',
     '',

@@ -120,5 +120,34 @@ const isActive = (prefix: string) => pathname.startsWith(prefix);
         <span class="salon-colophon">FELIX.GARDEN &middot; OBSIDIAN &amp; ASTRO &copy; {new Date().getFullYear()}</span>
       </footer>
     </div>
+    <script>
+      const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('.wechat-qr-trigger'));
+      if (triggers.length > 0) {
+        const closeAll = () => {
+          triggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+        };
+        triggers.forEach((btn) => {
+          btn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            closeAll();
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+        document.addEventListener('click', (event) => {
+          if (!(event.target instanceof Element) || !event.target.closest('.wechat-qr-wrap')) {
+            closeAll();
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            closeAll();
+            if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.wechat-qr-wrap')) {
+              document.activeElement.blur();
+            }
+          }
+        });
+      }
+    </script>
   </body>
 </html>

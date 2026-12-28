@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
     `- Location: ${SITE.author.location}`,
     `- About URL: ${SITE.author.url}`,
     `- Expertise: ${SITE.author.knowsAbout.join('、')}`,
-    `- Profiles: ${SITE.author.socials.map((s) => `${s.label} (${s.url})`).join(' | ')}`,
+    `- Profiles: ${SITE.author.socials.map((s) => ('url' in s ? `${s.label} (${s.url})` : `${s.label} (${s.handle})`)).join(' | ')}`,
     `- Summary: ${SITE.author.description}`,
     '',
     '## Live Products',

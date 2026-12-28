@@ -88,15 +88,48 @@ const schema = [
       <ul class="essay-list">
         {SITE.author.socials.map((social) => (
           <li>
-            <a
-              href={social.url}
-              target="_blank"
-              rel="me noopener noreferrer"
-              class="essay-row"
-            >
-              <span class="essay-title">{social.label}</span>
-              <span class="essay-badge">{social.handle} &nearr;</span>
-            </a>
+            {'url' in social ? (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="me noopener noreferrer"
+                class="essay-row"
+              >
+                <span class="essay-title">{social.label}</span>
+                <span class="essay-badge">{social.handle} &nearr;</span>
+              </a>
+            ) : (
+              <div class="wechat-qr-wrap wechat-qr-wrap--row">
+                <button
+                  type="button"
+                  class="essay-row wechat-qr-trigger wechat-qr-trigger--row"
+                  aria-expanded="false"
+                  aria-controls="about-wechat-qr"
+                >
+                  <span class="essay-title">{social.label}</span>
+                  <span class="essay-badge">
+                    {social.handle}
+                    <svg class="wechat-qr-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                      <rect x="2" y="2" width="4.5" height="4.5" />
+                      <rect x="9.5" y="2" width="4.5" height="4.5" />
+                      <rect x="2" y="9.5" width="4.5" height="4.5" />
+                      <rect x="9.5" y="9.5" width="2" height="2" fill="currentColor" stroke="none" />
+                      <rect x="12.5" y="12.5" width="2" height="2" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                </button>
+                <span id="about-wechat-qr" class="wechat-qr-popover" role="tooltip">
+                  <img
+                    src={social.qrImage}
+                    alt={`微信公众号「${social.handle}」二维码`}
+                    width="1074"
+                    height="1431"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </div>
+            )}
           </li>
         ))}
         <li>

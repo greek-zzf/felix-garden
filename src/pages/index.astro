@@ -215,9 +215,39 @@ const formatMonthYear = (d: Date) =>
       <ul class="about-teaser-socials" aria-label="社交账号">
         {SITE.author.socials.map((social) => (
           <li>
-            <a href={social.url} target="_blank" rel="me noopener noreferrer">
-              {social.label} <span aria-hidden="true">&nearr;</span>
-            </a>
+            {'url' in social ? (
+              <a href={social.url} target="_blank" rel="me noopener noreferrer">
+                {social.label} <span aria-hidden="true">&nearr;</span>
+              </a>
+            ) : (
+              <span class="wechat-qr-wrap">
+                <button
+                  type="button"
+                  class="wechat-qr-trigger"
+                  aria-expanded="false"
+                  aria-controls="home-wechat-qr"
+                >
+                  {social.label}
+                  <svg class="wechat-qr-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                    <rect x="2" y="2" width="4.5" height="4.5" />
+                    <rect x="9.5" y="2" width="4.5" height="4.5" />
+                    <rect x="2" y="9.5" width="4.5" height="4.5" />
+                    <rect x="9.5" y="9.5" width="2" height="2" fill="currentColor" stroke="none" />
+                    <rect x="12.5" y="12.5" width="2" height="2" fill="currentColor" stroke="none" />
+                  </svg>
+                </button>
+                <span id="home-wechat-qr" class="wechat-qr-popover" role="tooltip">
+                  <img
+                    src={social.qrImage}
+                    alt={`微信公众号「${social.handle}」二维码`}
+                    width="1074"
+                    height="1431"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </span>
+            )}
           </li>
         ))}
       </ul>

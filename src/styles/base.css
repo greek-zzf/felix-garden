@@ -696,6 +696,124 @@ img {
   color: var(--muted);
 }
 
+/* WeChat Official Account QR Popover */
+.wechat-qr-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.wechat-qr-wrap--row {
+  display: block;
+  width: 100%;
+}
+
+.wechat-qr-trigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.wechat-qr-trigger:hover,
+.wechat-qr-trigger:focus-visible,
+.wechat-qr-trigger[aria-expanded='true'] {
+  color: var(--terracotta);
+}
+
+.wechat-qr-trigger:focus-visible {
+  outline-offset: 4px;
+}
+
+.wechat-qr-trigger--row {
+  width: 100%;
+  text-align: left;
+  padding: 18px 4px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.wechat-qr-trigger--row:hover,
+.wechat-qr-trigger--row:focus-visible,
+.wechat-qr-trigger--row[aria-expanded='true'] {
+  background: rgba(239, 236, 227, 0.45);
+}
+
+.wechat-qr-trigger--row:hover .essay-title,
+.wechat-qr-trigger--row:focus-visible .essay-title,
+.wechat-qr-trigger--row[aria-expanded='true'] .essay-title {
+  color: var(--terracotta);
+}
+
+.wechat-qr-trigger--row .essay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wechat-qr-icon {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.wechat-qr-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  width: 216px;
+  padding: 10px;
+  background: var(--cream-mat);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 12px 32px rgba(22, 38, 33, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 30;
+}
+
+/* Hover bridge covering the gap between trigger and popover */
+.wechat-qr-popover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+}
+
+.wechat-qr-popover img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.wechat-qr-wrap--row .wechat-qr-popover {
+  left: auto;
+  right: 4px;
+  bottom: calc(100% + 4px);
+}
+
+.wechat-qr-wrap:hover .wechat-qr-popover,
+.wechat-qr-trigger:focus-visible + .wechat-qr-popover,
+.wechat-qr-trigger[aria-expanded='true'] + .wechat-qr-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
 /* Collection Archive Header */
 .page-intro {
   display: flex;
@@ -966,5 +1084,28 @@ img {
   .work-trigger {
     flex-direction: column;
     gap: 6px;
+  }
+
+  .about-teaser-socials {
+    position: relative;
+  }
+
+  .about-teaser-socials .wechat-qr-wrap {
+    position: static;
+  }
+
+  .about-teaser-socials .wechat-qr-popover {
+    left: 0;
+    right: auto;
+  }
+
+  .wechat-qr-trigger--row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wechat-qr-wrap--row .wechat-qr-popover {
+    left: 0;
+    right: auto;
   }
 }
