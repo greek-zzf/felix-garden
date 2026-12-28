@@ -11,7 +11,7 @@ const sortByDateDesc = (a: { data: { date: Date } }, b: { data: { date: Date } }
 const wechatPosts = (await getCollection('wechat')).sort(sortByDateDesc);
 const blogPosts = (await getCollection('blog')).sort(sortByDateDesc);
 const cardEntries = (await getCollection('cards')).sort(sortByDateDesc);
-const latestCards = cardEntries.slice(0, 4).map((entry, idx) => toParsedCard(entry, idx, cardEntries.length));
+const latestCards = cardEntries.slice(0, 3).map((entry, idx) => toParsedCard(entry, idx, cardEntries.length));
 const shenzhenDocs = (await getCollection('shenzhen'))
   .filter((d) => !d.id.includes('/'))
   .sort((a, b) => a.id.localeCompare(b.id));
@@ -162,24 +162,50 @@ const formatMonthYear = (d: Date) =>
         <a href="/cards/" class="salon-chapter-link">全部贴图 &rarr;</a>
       </div>
       <div class="salon-chapter-body">
-        <div class="cards-home-strip">
-          {latestCards.map((card) => (
-            <a href={card.href} class="cards-home-card">
+        {latestCards.length === 1 ? (
+          <div class="cards-home-feature">
+            <a href={latestCards[0].href} class="cards-home-card cards-home-card--feature">
               <div class="cards-home-media">
-                {card.cover && (
-                  <img src={card.cover} alt={card.title} loading="lazy" decoding="async" />
+                {latestCards[0].cover && (
+                  <img src={latestCards[0].cover} alt={latestCards[0].title} loading="lazy" decoding="async" />
                 )}
-                <span class="cards-count-badge">{card.slides.length} 张</span>
-              </div>
-              <div class="cards-home-meta">
-                <span class="cards-meta-accent">
-                  {card.tags[0] || '贴图'} &middot; {card.date}
-                </span>
-                <span class="cards-home-title">{card.title}</span>
+                <span class="cards-count-badge">{latestCards[0].slides.length} 张</span>
               </div>
             </a>
-          ))}
-        </div>
+            <div class="diptych-copy">
+              <span class="salon-kicker">
+                {latestCards[0].no} &middot; {latestCards[0].tags[0] || '贴图'} &middot; {latestCards[0].date}
+              </span>
+              <h3>{latestCards[0].title}</h3>
+              {latestCards[0].description && <p>{latestCards[0].description}</p>}
+              {latestCards[0].channelLabel && (
+                <span class="cards-tl-meta">同步渠道：{latestCards[0].channelLabel}</span>
+              )}
+              <a href={latestCards[0].href} class="inline-arrow-link">
+                翻阅这组 {latestCards[0].slides.length} 张贴图 &rarr;
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div class="cards-home-strip">
+            {latestCards.map((card) => (
+              <a href={card.href} class="cards-home-card">
+                <div class="cards-home-media">
+                  {card.cover && (
+                    <img src={card.cover} alt={card.title} loading="lazy" decoding="async" />
+                  )}
+                  <span class="cards-count-badge">{card.slides.length} 张</span>
+                </div>
+                <div class="cards-home-meta">
+                  <span class="cards-meta-accent">
+                    {card.tags[0] || '贴图'} &middot; {card.date}
+                  </span>
+                  <span class="cards-home-title">{card.title}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )}

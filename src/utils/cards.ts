@@ -69,6 +69,7 @@ export function toParsedCard(entry: CollectionEntry<'cards'>, indexFromNewest: n
   const excerpt = plainDesc.length > 96 ? `${plainDesc.slice(0, 96)}…` : plainDesc;
   const issueNum = total - indexFromNewest;
   const cover = entry.data.cover || slides[0]?.src;
+  const tags = [...new Set(entry.data.tags.map((t) => t.replace(/^#+/, '').trim()).filter(Boolean))];
 
   return {
     id: entry.id,
@@ -76,7 +77,7 @@ export function toParsedCard(entry: CollectionEntry<'cards'>, indexFromNewest: n
     title: entry.data.title,
     date: formatCardDate(entry.data.date),
     dateIso: entry.data.date.toISOString().slice(0, 10),
-    tags: entry.data.tags,
+    tags,
     channels: entry.data.channels,
     channelLabel: entry.data.channels.join(' · '),
     description: excerpt,
